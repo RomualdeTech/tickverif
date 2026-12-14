@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { HomeView } from "@/components/home-view";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { hasLocale, LOCALES } from "@/i18n/locales";
+import { buildLocaleMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return LOCALES.map((item) => ({ lang: item.code }));
@@ -15,10 +16,7 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
-  return {
-    title: dict.meta.title,
-    description: dict.meta.description,
-  };
+  return buildLocaleMetadata(lang, dict);
 }
 
 async function LocalizedHomeContent({

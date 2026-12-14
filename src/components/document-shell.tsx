@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Barlow, Barlow_Semi_Condensed, JetBrains_Mono } from "next/font/google";
 import "@/app/globals.css";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
+import { SITE_NAME } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -25,7 +27,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const sharedMetadata: Metadata = {
-  title: "Coupket :: Vérification de coupons",
+  metadataBase: getSiteUrl(),
+  applicationName: SITE_NAME,
+  title: "Coupket — Vérification de coupons",
   description:
     "Coupket, votre espace dédié aux coupons Transcash, PCS, Neosurf et PaysafeCard. Retrouvez les formats, les montants et les informations nécessaires à leur vérification.",
   robots: { index: false, follow: false },

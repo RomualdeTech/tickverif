@@ -17,7 +17,19 @@ test("root redirects to locale, SSR sets html lang, and hero/footer match design
   // Verify SSR HTML delivers matching lang attribute before client hydration
   const enResponse = await page.request.get("/en");
   expect(enResponse.status()).toBe(200);
-  expect(await enResponse.text()).toMatch(/<html[^>]+lang="en"/);
+  const enHtml = await enResponse.text();
+  expect(enHtml).toMatch(/<html[^>]+lang="en"/);
+  expect(enHtml).toMatch(/<meta property="og:site_name" content="COUPKET"/);
+  expect(enHtml).toMatch(/<meta property="og:image" content="[^"]+\/en\/opengraph-image/);
+  expect(enHtml).toMatch(/<meta name="twitter:card" content="summary_large_image"/);
+
+  const ogImage = await page.request.get("/fr/opengraph-image");
+  expect(ogImage.status()).toBe(200);
+  expect(ogImage.headers()["content-type"]).toContain("image/png");
+
+  const appleIcon = await page.request.get("/fr/apple-icon");
+  expect(appleIcon.status()).toBe(200);
+  expect(appleIcon.headers()["content-type"]).toContain("image/png");
 
   // Verify visitor country/browser detection redirects to national locale
   const ngRedirect = await page.request.get("/", {
