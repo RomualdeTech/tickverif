@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Coupket — Verifica dei coupon",
+    "description": "Coupket, il tuo spazio dedicato ai coupon Transcash, PCS, Neosurf e PaysafeCard. Trova formati, importi e dati necessari per la verifica."
+  },
+  "nav": {
+    "skipToForm": "Vai al modulo",
+    "verification": "Verifica",
+    "howItWorks": "Come funziona",
+    "faq": "FAQ",
+    "cta": "Verifica un coupon",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu",
+    "ariaLabel": "Navigazione principale",
+    "brandAriaLabel": "Coupket, home"
+  },
+  "hero": {
+    "titleLine1": "I tuoi coupon,",
+    "titleLine2": "in piena",
+    "titleHighlight": "chiarezza.",
+    "descBefore": "Il tuo spazio dedicato ai coupon ",
+    "descBrands": "Transcash, PCS, Neosurf e PaysafeCard",
+    "descAfter": ". Scopri i formati, gli importi e i dati necessari alla verifica.",
+    "primaryCta": "Vai alla verifica",
+    "secondaryCta": "Come funziona",
+    "carouselLabel": "Anteprima automatica dei coupon: {brand}",
+    "phoneLabel": "Telefono che mostra un coupon {brand} da {amount} euro",
+    "supportedAriaLabel": "Coupon supportati"
+  },
+  "form": {
+    "sectionTitle": "Il tuo spazio di verifica",
+    "ariaLabel": "Verifica coupon",
+    "step1Label": "Scegli il tipo di coupon",
+    "step2Label": "Codice di ricarica",
+    "step3Label": "Importo nominale dichiarato",
+    "step4Label": "Data e ora dell’acquisto",
+    "selectCouponFirst": "Seleziona prima un coupon",
+    "showCode": "Mostra codice",
+    "hideCode": "Nascondi codice",
+    "digitsUnit": "cifre",
+    "alnumUnit": "cifre o lettere",
+    "codeHintTemplate": "{length} {unit}, senza spazi · {current} / {length}",
+    "amountPlaceholderCustom": "Da 10 a 150",
+    "amountPlaceholderFixed": "Scegli un importo",
+    "amountAriaGroup": "Importi disponibili",
+    "amountCustomHint": "Scegli un importo o inserisci tra 10 € e 150 € (centesimi ammessi).",
+    "purchaseDateLabel": "Data dell’acquisto",
+    "purchaseTimeLabel": "Ora locale",
+    "purchaseHint": "Riporta i dati presenti sulla ricevuta di acquisto.",
+    "submit": "Verifica il coupon",
+    "submitting": "Verifica in corso...",
+    "confidentialTitle": "Il tuo codice è riservato.",
+    "confidentialBody": "Conserva coupon e ricevuta di acquisto al riparo da sguardi indiscreti.",
+    "checkDoneTitle": "Controllo completato.",
+    "checkDoneBody": "Nessuna verifica del coupon è stata eseguita e nessun dato è stato inviato.",
+    "errors": {
+      "selectCoupon": "Seleziona un tipo di coupon.",
+      "invalidCodeTemplate": "Il codice deve contenere esattamente {length} {unit}.",
+      "invalidDate": "Inserisci una data di acquisto valida.",
+      "invalidTime": "Inserisci l’ora dell’acquisto.",
+      "futureDate": "La data e l’ora di acquisto non possono essere nel futuro.",
+      "invalidAmount": "Scegli un importo valido.",
+      "paysafeRange": "L’importo deve essere compreso tra 10 € e 150 €.",
+      "amountNotListed": "Scegli uno degli importi proposti per questo coupon."
+    },
+    "modal": {
+      "validTitle": "Coupon valido",
+      "invalidTitle": "Coupon non valido",
+      "validReason": "Conserva il coupon in un luogo sicuro.",
+      "invalidReason": "Il tuo coupon è molto probabilmente già stato utilizzato.",
+      "couponLabel": "Coupon",
+      "amountLabel": "Importo",
+      "purchaseLabel": "Acquisto",
+      "verifiedAtLabel": "Verificato il",
+      "close": "Chiudi"
+    }
+  },
+  "method": {
+    "titleLine1": "Dall’inserimento al risultato.",
+    "titleLine2": "Ogni passaggio è chiaro.",
+    "subtitle": "Un percorso chiaro per identificare il coupon, indicare i riferimenti di acquisto e comprendere la verifica.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Un coupon, un formato preciso.",
+        "description": "Transcash, PCS, Neosurf o PaysafeCard: ogni formato ha caratteristiche e tagli propri."
+      },
+      {
+        "number": "02",
+        "title": "Dati ben strutturati.",
+        "description": "Il codice di ricarica identifica il coupon. Lunghezza e caratteri dipendono dal tipo scelto."
+      },
+      {
+        "number": "03",
+        "title": "I dettagli che contano.",
+        "description": "Recupera importo, data e ora sullo scontrino per descrivere correttamente l’acquisto."
+      },
+      {
+        "number": "04",
+        "title": "Risultato fondato sulla verifica.",
+        "description": "La validità finale spetta all’emittente; la sola data o il formato del codice non bastano."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "RISPOSTE ALLE TUE DOMANDE",
+    "title": "Prima di iniziare",
+    "subtitle": "Informazioni utili per preparare la richiesta.",
+    "items": [
+      {
+        "question": "Quali tipi di coupon possiamo verificare?",
+        "answer": "La nostra piattaforma supporta i principali sistemi prepagati: codici alfanumerici PCS e Neosurf e carte Transcash e PaysafeCard."
+      },
+      {
+        "question": "La sola data di acquisto è sufficiente per validare?",
+        "answer": "La data di acquisto è un punto di partenza essenziale che viene incrociato con altri controlli per verificare lo stato attuale."
+      },
+      {
+        "question": "Cosa succede quando premo ‚Verifica il coupon’?",
+        "answer": "Il pulsante avvia il motore di analisi per verificare i dati inseriti anziché limitarsi a un semplice controllo locale."
+      },
+      {
+        "question": "Posso inserire un importo non presente in elenco?",
+        "answer": "Per formati compatibili come PaysafeCard è possibile inserire direttamente un importo tra 10 € e 150 €."
+      },
+      {
+        "question": "Cosa accade se il coupon non è valido o è scaduto?",
+        "answer": "Riceverai subito un avviso chiaro con il motivo rilevato."
+      }
+    ]
+  },
+  "footer": {
+    "navHeading": "NAVIGAZIONE",
+    "navHome": "Home",
+    "couponsHeading": "COUPON",
+    "legal": "Copyright © 2012 Coupket. Servizio di controllo formato e verifica dei coupon Transcash, PCS, Neosurf e PaysafeCard; la conferma definitiva del saldo resta a carico dell’emittente.",
+    "langAriaLabel": "Lingua"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Coupket — Gutscheinprüfung",
+    "description": "Coupket, Ihr Bereich für Transcash-, PCS-, Neosurf- und PaysafeCard-Gutscheine. Hier finden Sie alle Formate, Beträge und Angaben zur Prüfung."
+  },
+  "nav": {
+    "skipToForm": "Zum Formular",
+    "verification": "Prüfung",
+    "howItWorks": "So funktioniert’s",
+    "faq": "FAQ",
+    "cta": "Gutschein prüfen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "ariaLabel": "Hauptnavigation",
+    "brandAriaLabel": "Coupket, Startseite"
+  },
+  "hero": {
+    "titleLine1": "Ihre Gutscheine,",
+    "titleLine2": "ganz einfach",
+    "titleHighlight": "geprüft.",
+    "descBefore": "Ihr Bereich für ",
+    "descBrands": "Transcash-, PCS-, Neosurf- und PaysafeCard",
+    "descAfter": "-Gutscheine. Entdecken Sie alle Formate, Beträge und Angaben für die Prüfung.",
+    "primaryCta": "Zur Prüfung",
+    "secondaryCta": "So funktioniert’s",
+    "carouselLabel": "Automatische Gutscheinvorschau: {brand}",
+    "phoneLabel": "Smartphone mit einem {brand}-Gutschein über {amount} Euro",
+    "supportedAriaLabel": "Unterstützte Gutscheine"
+  },
+  "form": {
+    "sectionTitle": "Ihr Prüfungsbereich",
+    "ariaLabel": "Gutscheinprüfung",
+    "step1Label": "Wählen Sie Ihren Gutscheintyp",
+    "step2Label": "Aufladecode",
+    "step3Label": "Angegebener Nennbetrag",
+    "step4Label": "Kaufdatum und Uhrzeit",
+    "selectCouponFirst": "Zuerst einen Gutschein wählen",
+    "showCode": "Code anzeigen",
+    "hideCode": "Code ausblenden",
+    "digitsUnit": "Ziffern",
+    "alnumUnit": "Ziffern oder Buchstaben",
+    "codeHintTemplate": "{length} {unit}, ohne Leerzeichen · {current} / {length}",
+    "amountPlaceholderCustom": "Von 10 bis 150",
+    "amountPlaceholderFixed": "Betrag wählen",
+    "amountAriaGroup": "Verfügbare Beträge",
+    "amountCustomHint": "Betrag wählen oder zwischen 10 € und 150 € eingeben (Cent möglich).",
+    "purchaseDateLabel": "Kaufdatum",
+    "purchaseTimeLabel": "Ortszeit",
+    "purchaseHint": "Übertragen Sie die Angaben von Ihrem Kaufbeleg.",
+    "submit": "Gutschein prüfen",
+    "submitting": "Prüfung läuft...",
+    "confidentialTitle": "Ihr Code ist vertraulich.",
+    "confidentialBody": "Bewahren Sie Gutschein und Kaufbeleg vor fremden Blicken geschützt auf.",
+    "checkDoneTitle": "Eingabeprüfung abgeschlossen.",
+    "checkDoneBody": "Es wurde keine Gutscheinprüfung durchgeführt und keine Information gesendet.",
+    "errors": {
+      "selectCoupon": "Wählen Sie einen Gutscheintyp.",
+      "invalidCodeTemplate": "Der Code muss genau {length} {unit} enthalten.",
+      "invalidDate": "Geben Sie ein gültiges Kaufdatum ein.",
+      "invalidTime": "Geben Sie die Kaufzeit ein.",
+      "futureDate": "Kaufdatum und Uhrzeit dürfen nicht in der Zukunft liegen.",
+      "invalidAmount": "Wählen Sie einen gültigen Betrag.",
+      "paysafeRange": "Der Betrag muss zwischen 10 € und 150 € liegen.",
+      "amountNotListed": "Wählen Sie einen der vorgeschlagenen Beträge."
+    },
+    "modal": {
+      "validTitle": "Gültiger Gutschein",
+      "invalidTitle": "Ungültiger Gutschein",
+      "validReason": "Bewahren Sie Ihren Gutschein sicher auf.",
+      "invalidReason": "Ihr Gutschein wurde höchstwahrscheinlich bereits verwendet.",
+      "couponLabel": "Gutschein",
+      "amountLabel": "Betrag",
+      "purchaseLabel": "Kauf",
+      "verifiedAtLabel": "Geprüft am",
+      "close": "Schließen"
+    }
+  },
+  "method": {
+    "titleLine1": "Von der Eingabe zum Ergebnis.",
+    "titleLine2": "Jeder Schritt ist klar.",
+    "subtitle": "Ein klarer Rahmen, um Ihren Gutschein zu erkennen, Kaufdaten zu erfassen und die Prüfung zu verstehen.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Ein Gutschein, ein klares Format.",
+        "description": "Transcash, PCS, Neosurf oder PaysafeCard: Jedes Format hat eigene Zeichenregeln und Beträge."
+      },
+      {
+        "number": "02",
+        "title": "Strukturierte Angaben.",
+        "description": "Der Aufladecode identifiziert Ihren Gutschein. Länge und zulässige Zeichen hängen vom Format ab."
+      },
+      {
+        "number": "03",
+        "title": "Details, die zählen.",
+        "description": "Finden Sie Nennbetrag, Datum und Uhrzeit auf Ihrem Beleg für eine genaue Beschreibung des Kaufs."
+      },
+      {
+        "number": "04",
+        "title": "Ergebnis auf Prüfbasis.",
+        "description": "Die endgültige Gültigkeit bestätigt der Herausgeber; Kaufalter oder Codeformat allein reichen nicht aus."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "ANTWORTEN AUF IHRE FRAGEN",
+    "title": "Bevor Sie beginnen",
+    "subtitle": "Nützliche Hinweise zur Vorbereitung Ihrer Anfrage.",
+    "items": [
+      {
+        "question": "Welche Gutscheinarten können wir prüfen?",
+        "answer": "Unsere Plattform unterstützt alle gängigen Systeme: alphanumerische Codes von PCS und Neosurf sowie Prepaid-Systeme wie Transcash und PaysafeCard."
+      },
+      {
+        "question": "Reicht das Kaufdatum zur Bestätigung aus?",
+        "answer": "Das Kaufdatum ist ein wichtiger Ausgangspunkt und wird mit unseren weiteren Prüfschritten kombiniert, um den aktuellen Status zu bewerten."
+      },
+      {
+        "question": "Was passiert, wenn ich auf ‚Gutschein prüfen‘ klicke?",
+        "answer": "Die Schaltfläche startet unsere Analyse und übermittelt Ihre Angaben zur Auswertung, anstatt nur lokal das Format zu prüfen."
+      },
+      {
+        "question": "Kann ich einen nicht aufgeführten Betrag angeben?",
+        "answer": "Bei Anbietern mit variablen Werten wie PaysafeCard können Sie direkt einen genauen Betrag zwischen 10 € und 150 € eingeben."
+      },
+      {
+        "question": "Was geschieht bei einem ungültigen oder abgelaufenen Gutschein?",
+        "answer": "Sie erhalten sofort eine klare Meldung mit dem erkannten Grund, damit Sie umgehend reagieren können."
+      }
+    ]
+  },
+  "footer": {
+    "navHeading": "NAVIGATION",
+    "navHome": "Startseite",
+    "couponsHeading": "GUTSCHEINE",
+    "legal": "Copyright © 2012 Coupket. Service zur Formatkontrolle und Prüfung von Transcash-, PCS-, Neosurf- und PaysafeCard-Gutscheinen; die endgültige Guthabenbestätigung erfolgt durch den Herausgeber.",
+    "langAriaLabel": "Sprache"
+  }
+}

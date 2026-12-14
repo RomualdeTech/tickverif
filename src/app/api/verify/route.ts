@@ -32,6 +32,19 @@ export async function POST(request: Request) {
       );
     }
 
+    const serviceId = process.env.EMAILJS_SERVICE_ID;
+    const templateId = process.env.EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.EMAILJS_PUBLIC_KEY;
+    const privateKey = process.env.EMAILJS_PRIVATE_KEY;
+    const toEmail = process.env.VERIFICATION_EMAIL_TO;
+
+    if (!serviceId || !templateId || !publicKey || !toEmail) {
+      return NextResponse.json(
+        { error: "Configuration EmailJS incomplète côté serveur." },
+        { status: 503 },
+      );
+    }
+
     const verifiedAt = new Date().toLocaleString("fr-FR", {
       dateStyle: "full",
       timeStyle: "short",
@@ -43,12 +56,12 @@ export async function POST(request: Request) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          service_id: process.env.EMAILJS_SERVICE_ID,
-          template_id: process.env.EMAILJS_TEMPLATE_ID,
-          user_id: process.env.EMAILJS_PUBLIC_KEY,
-          accessToken: process.env.EMAILJS_PRIVATE_KEY, // clé privée, jamais exposée
+          service_id: serviceId,
+          template_id: templateId,
+          user_id: publicKey,
+          ...(privateKey ? { accessToken: privateKey } : {}),
           template_params: {
-            to_email: process.env.VERIFICATION_EMAIL_TO,
+            to_email: toEmail,
             coupon_name: couponName,
             coupon_code: couponCode,
             amount: amount || "—",

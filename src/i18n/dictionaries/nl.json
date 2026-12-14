@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Coupket — Vouchers controleren",
+    "description": "Coupket, uw omgeving voor Transcash-, PCS-, Neosurf- en PaysafeCard-vouchers. Vind de formaten, bedragen en gegevens voor controle."
+  },
+  "nav": {
+    "skipToForm": "Ga naar formulier",
+    "verification": "Controle",
+    "howItWorks": "Hoe het werkt",
+    "faq": "FAQ",
+    "cta": "Voucher controleren",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "ariaLabel": "Hoofdnavigatie",
+    "brandAriaLabel": "Coupket, startpagina"
+  },
+  "hero": {
+    "titleLine1": "Uw vouchers,",
+    "titleLine2": "in alle",
+    "titleHighlight": "duidelijkheid.",
+    "descBefore": "Uw speciale omgeving voor ",
+    "descBrands": "Transcash, PCS, Neosurf en PaysafeCard",
+    "descAfter": "-vouchers. Vind de formaten, bedragen en vereiste gegevens voor controle.",
+    "primaryCta": "Naar controle",
+    "secondaryCta": "Hoe het werkt",
+    "carouselLabel": "Automatisch voucheroverzicht: {brand}",
+    "phoneLabel": "Telefoon met een {brand}-voucher van {amount} euro",
+    "supportedAriaLabel": "Ondersteunde vouchers"
+  },
+  "form": {
+    "sectionTitle": "Uw controleruimte",
+    "ariaLabel": "Vouchercontrole",
+    "step1Label": "Kies het type voucher",
+    "step2Label": "Opwaardeercode",
+    "step3Label": "Opgegeven nominale waarde",
+    "step4Label": "Aankoopdatum en tijd",
+    "selectCouponFirst": "Kies eerst een voucher",
+    "showCode": "Code tonen",
+    "hideCode": "Code verbergen",
+    "digitsUnit": "cijfers",
+    "alnumUnit": "cijfers of letters",
+    "codeHintTemplate": "{length} {unit}, zonder spaties · {current} / {length}",
+    "amountPlaceholderCustom": "Van 10 tot 150",
+    "amountPlaceholderFixed": "Kies een bedrag",
+    "amountAriaGroup": "Beschikbare bedragen",
+    "amountCustomHint": "Kies een bedrag of vul tussen € 10 en € 150 in (centen toegestaan).",
+    "purchaseDateLabel": "Aankoopdatum",
+    "purchaseTimeLabel": "Lokale tijd",
+    "purchaseHint": "Neem de gegevens van uw aankoopbewijs over.",
+    "submit": "Voucher controleren",
+    "submitting": "Bezig met controleren...",
+    "confidentialTitle": "Uw code is vertrouwelijk.",
+    "confidentialBody": "Bewaar uw voucher en aankoopbewijs buiten het zicht van anderen.",
+    "checkDoneTitle": "Invoercontrole voltooid.",
+    "checkDoneBody": "Er is geen vouchercontrole uitgevoerd en geen informatie verzonden.",
+    "errors": {
+      "selectCoupon": "Selecteer een vouchertype.",
+      "invalidCodeTemplate": "De code moet precies {length} {unit} bevatten.",
+      "invalidDate": "Vul een geldige aankoopdatum in.",
+      "invalidTime": "Vul het aankoopuur in.",
+      "futureDate": "De aankoopdatum en tijd mogen niet in de toekomst liggen.",
+      "invalidAmount": "Kies een geldig bedrag.",
+      "paysafeRange": "Het bedrag moet tussen € 10 en € 150 liggen.",
+      "amountNotListed": "Kies een van de voorgestelde bedragen voor deze voucher."
+    },
+    "modal": {
+      "validTitle": "Geldige voucher",
+      "invalidTitle": "Ongeldige voucher",
+      "validReason": "Bewaar uw voucher op een veilige plek.",
+      "invalidReason": "Uw voucher is zeer waarschijnlijk al gebruikt.",
+      "couponLabel": "Voucher",
+      "amountLabel": "Bedrag",
+      "purchaseLabel": "Aankoop",
+      "verifiedAtLabel": "Gecontroleerd op",
+      "close": "Sluiten"
+    }
+  },
+  "method": {
+    "titleLine1": "Van invoer tot resultaat.",
+    "titleLine2": "Elke stap is helder.",
+    "subtitle": "Een duidelijk kader om uw voucher te herkennen, aankoopgegevens op te geven en de controle te begrijpen.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Eén voucher, één exact formaat.",
+        "description": "Transcash, PCS, Neosurf of PaysafeCard: elk type heeft eigen tekenregels en waarden."
+      },
+      {
+        "number": "02",
+        "title": "Gestructureerde gegevens.",
+        "description": "De opwaardeercode identificeert uw voucher. Lengte en tekens hangen af van de keuze."
+      },
+      {
+        "number": "03",
+        "title": "Details die tellen.",
+        "description": "Gebruik de nominale waarde, datum en tijd van uw aankoopbon voor een exacte aanvraag."
+      },
+      {
+        "number": "04",
+        "title": "Resultaat na controle.",
+        "description": "De definitieve geldigheid wordt door de uitgever bevestigd; datum of codeformaat alleen volstaan niet."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "ANTWOORDEN OP UW VRAGEN",
+    "title": "Voordat u begint",
+    "subtitle": "Handige informatie ter voorbereiding van uw aanvraag.",
+    "items": [
+      {
+        "question": "Welke soorten vouchers kunnen we controleren?",
+        "answer": "Ons platform ondersteunt alle gangbare prepaid-systemen: alfanumerieke PCS- en Neosurf-codes evenals Transcash- en PaysafeCard-vouchers."
+      },
+      {
+        "question": "Is alleen de aankoopdatum voldoende ter bevestiging?",
+        "answer": "De aankoopdatum is een belangrijk startpunt dat met overige controles wordt gecombineerd om de status te bepalen."
+      },
+      {
+        "question": "Wat gebeurt er als ik op ‚Voucher controleren’ klik?",
+        "answer": "De knop start de volledige controle op basis van de ingevoerde gegevens in plaats van alleen een lokale formaatcheck."
+      },
+      {
+        "question": "Kan ik een bedrag invullen dat niet in de lijst staat?",
+        "answer": "Bij flexibele aanbieders zoals PaysafeCard kunt u rechtstreeks een exact bedrag tussen € 10 en € 150 opgeven."
+      },
+      {
+        "question": "Wat gebeurt er bij een ongeldige of verlopen voucher?",
+        "answer": "U ontvangt direct een duidelijke melding met de reden van afwijzing."
+      }
+    ]
+  },
+  "footer": {
+    "navHeading": "NAVIGATIE",
+    "navHome": "Start",
+    "couponsHeading": "VOUCHERS",
+    "legal": "Copyright © 2012 Coupket. Service voor formaatcontrole en verificatie van Transcash-, PCS-, Neosurf- en PaysafeCard-vouchers; definitieve saldobevestiging door de uitgever.",
+    "langAriaLabel": "Taal"
+  }
+}

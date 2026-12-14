@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Coupket — Vérification de coupons",
+    "description": "Coupket, votre espace dédié aux coupons Transcash, PCS, Neosurf et PaysafeCard. Retrouvez les formats, les montants et les informations nécessaires à leur vérification."
+  },
+  "nav": {
+    "skipToForm": "Aller au formulaire",
+    "verification": "Vérification",
+    "howItWorks": "Comment ça marche",
+    "faq": "FAQ",
+    "cta": "Vérifier un coupon",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "ariaLabel": "Navigation principale",
+    "brandAriaLabel": "Coupket, accueil"
+  },
+  "hero": {
+    "titleLine1": "Vos coupons,",
+    "titleLine2": "en toute",
+    "titleHighlight": "clarté.",
+    "descBefore": "Votre espace dédié aux coupons ",
+    "descBrands": "Transcash, PCS, Neosurf et PaysafeCard",
+    "descAfter": ". Retrouvez les formats, les montants et les informations nécessaires à leur vérification.",
+    "primaryCta": "Accéder à la vérification",
+    "secondaryCta": "Comment ça marche",
+    "carouselLabel": "Aperçu automatique des coupons : {brand}",
+    "phoneLabel": "Téléphone affichant un coupon {brand} de {amount} euros",
+    "supportedAriaLabel": "Coupons pris en charge"
+  },
+  "form": {
+    "sectionTitle": "Votre espace de vérification",
+    "ariaLabel": "Vérification de coupon",
+    "step1Label": "Choisissez le type de votre coupon",
+    "step2Label": "Code de rechargement",
+    "step3Label": "Montant nominal annoncé",
+    "step4Label": "Date et heure de l’achat",
+    "selectCouponFirst": "Sélectionnez d’abord un coupon",
+    "showCode": "Afficher le code",
+    "hideCode": "Masquer le code",
+    "digitsUnit": "chiffres",
+    "alnumUnit": "chiffres ou lettres",
+    "codeHintTemplate": "{length} {unit}, sans espaces · {current} / {length}",
+    "amountPlaceholderCustom": "De 10 à 150",
+    "amountPlaceholderFixed": "Choisissez un montant",
+    "amountAriaGroup": "Montants proposés",
+    "amountCustomHint": "Choisissez un montant ou saisissez entre 10 € et 150 € (centimes acceptés).",
+    "purchaseDateLabel": "Date de l’achat",
+    "purchaseTimeLabel": "Heure locale",
+    "purchaseHint": "Reportez les informations figurant sur votre justificatif d’achat.",
+    "submit": "Vérifier le coupon",
+    "submitting": "Vérification en cours...",
+    "confidentialTitle": "Votre code est confidentiel.",
+    "confidentialBody": "Conservez votre coupon et son justificatif d’achat à l’abri des regards.",
+    "checkDoneTitle": "Contrôle de saisie terminé.",
+    "checkDoneBody": "Aucune vérification du coupon n’a été effectuée et aucune information n’a été envoyée.",
+    "errors": {
+      "selectCoupon": "Sélectionnez un type de coupon.",
+      "invalidCodeTemplate": "Le code doit contenir exactement {length} {unit}.",
+      "invalidDate": "Renseignez une date d’achat valide.",
+      "invalidTime": "Renseignez l’heure de l’achat.",
+      "futureDate": "La date et l’heure de l’achat ne peuvent pas être dans le futur.",
+      "invalidAmount": "Choisissez un montant valide.",
+      "paysafeRange": "Le montant doit être compris entre 10 € et 150 €.",
+      "amountNotListed": "Choisissez l’un des montants proposés pour ce coupon."
+    },
+    "modal": {
+      "validTitle": "Coupon valide",
+      "invalidTitle": "Coupon invalide",
+      "validReason": "Conservez le coupon à l’abri des regards.",
+      "invalidReason": "Votre coupon a sûrement déjà été utilisé.",
+      "couponLabel": "Coupon",
+      "amountLabel": "Montant",
+      "purchaseLabel": "Achat",
+      "verifiedAtLabel": "Vérifié le",
+      "close": "Fermer"
+    }
+  },
+  "method": {
+    "titleLine1": "De la saisie au résultat.",
+    "titleLine2": "Chaque étape est claire.",
+    "subtitle": "Un cadre précis pour identifier votre coupon, retrouver ses références et comprendre sa vérification.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Un coupon, un format précis.",
+        "description": "Transcash, PCS, Neosurf ou PaysafeCard : chaque format dispose de ses propres caractéristiques et montants."
+      },
+      {
+        "number": "02",
+        "title": "Des informations bien structurées.",
+        "description": "Le code de recharge identifie votre coupon. Sa longueur et les caractères attendus dépendent du format sélectionné."
+      },
+      {
+        "number": "03",
+        "title": "Les détails qui comptent.",
+        "description": "Retrouvez le montant nominal, la date et l’heure sur votre justificatif. Ces informations permettent de décrire précisément votre achat."
+      },
+      {
+        "number": "04",
+        "title": "Un résultat fondé sur une vérification.",
+        "description": "La validité doit être confirmée auprès du service émetteur. L’ancienneté de l’achat ou le format du code ne suffisent pas à la déterminer."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "LES RÉPONSES À VOS QUESTIONS",
+    "title": "Avant de commencer",
+    "subtitle": "Les informations utiles pour préparer votre demande.",
+    "items": [
+      {
+        "question": "Quels types de valeurs pouvons-nous authentifier ?",
+        "answer": "Notre plateforme est conçue pour être universelle. Nous couvrons l’intégralité des systèmes de paiement récurrents : incluant les codes alphanumériques de PCS et Neosurf, les systèmes de cartes prépayées comme Transcash et PaysafeCard, ainsi que tous les bons de recharge numériques."
+      },
+      {
+        "question": "Est-ce que la date d’achat est suffisante pour valider la transaction ?",
+        "answer": "La date d’achat est un point de départ essentiel. Notre système va au-delà de cette simple référence ; il croise cette date avec des bases de données en temps réel pour confirmer le cycle de vie du coupon et sa pertinence actuelle. C’est la première étape de notre vérification multicouche."
+      },
+      {
+        "question": "Que se passe-t-il lorsque j’appuie sur le bouton « Vérifier » ?",
+        "answer": "Le bouton « Vérifier » est le déclencheur de notre moteur d’analyse. Il initie une requête complexe qui croise les données saisies avec nos systèmes propriétaires. Il ne se contente pas de valider localement ; il lance l’engagement de vérification en ligne auprès des réseaux partenaires."
+      },
+      {
+        "question": "Est-ce que je peux soumettre un montant qui n’est pas listé ?",
+        "answer": "Notre système de vérification des montants est conçu pour être exhaustif. Si le montant exact de votre coupon n’apparaît pas dans nos options rapides, utilisez notre sélecteur personnalisé pour entrer la valeur précise. Notre moteur est capable de valider n’importe quelle dénomination officielle."
+      },
+      {
+        "question": "Qu’est-ce qui se passe si le coupon est invalide ou expiré ?",
+        "answer": "Notre système est conçu pour alerter immédiatement. En cas d’incohérence détectée (date expirée, code erroné, ou statut négatif sur le réseau), vous recevez un rapport d’authenticité clair détaillant la raison du rejet, vous permettant d’agir sans délai."
+      }
+    ]
+  },
+  "footer": {
+    "navHeading": "NAVIGATION",
+    "navHome": "Accueil",
+    "couponsHeading": "COUPONS",
+    "legal": "Copyright © 2012 Coupket. Service de contrôle et de vérification des coupons Transcash, PCS, Neosurf et PaysafeCard ; la confirmation définitive du solde reste assurée par l’émetteur.",
+    "langAriaLabel": "Langue"
+  }
+}

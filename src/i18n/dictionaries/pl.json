@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Coupket — Weryfikacja kuponów",
+    "description": "Coupket, Twoje miejsce dla kuponów Transcash, PCS, Neosurf i PaysafeCard. Sprawdź formaty, kwoty oraz informacje potrzebne do weryfikacji."
+  },
+  "nav": {
+    "skipToForm": "Przejdź do formularza",
+    "verification": "Weryfikacja",
+    "howItWorks": "Jak to działa",
+    "faq": "FAQ",
+    "cta": "Zweryfikuj kupon",
+    "openMenu": "Otwórz menu",
+    "closeMenu": "Zamknij menu",
+    "ariaLabel": "Nawigacja główna",
+    "brandAriaLabel": "Coupket, strona główna"
+  },
+  "hero": {
+    "titleLine1": "Twoje kupony,",
+    "titleLine2": "w pełnej",
+    "titleHighlight": "przejrzystości.",
+    "descBefore": "Twoje miejsce dla kuponów ",
+    "descBrands": "Transcash, PCS, Neosurf i PaysafeCard",
+    "descAfter": ". Sprawdź formaty, kwoty oraz informacje potrzebne do ich weryfikacji.",
+    "primaryCta": "Przejdź do weryfikacji",
+    "secondaryCta": "Jak to działa",
+    "carouselLabel": "Automatyczny podgląd kuponów: {brand}",
+    "phoneLabel": "Telefon wyświetlający kupon {brand} o wartości {amount} euro",
+    "supportedAriaLabel": "Obsługiwane kupony"
+  },
+  "form": {
+    "sectionTitle": "Twoja strefa weryfikacji",
+    "ariaLabel": "Weryfikacja kuponu",
+    "step1Label": "Wybierz typ kuponu",
+    "step2Label": "Kod doładowania",
+    "step3Label": "Deklarowana wartość nominalna",
+    "step4Label": "Data i godzina zakupu",
+    "selectCouponFirst": "Najpierw wybierz kupon",
+    "showCode": "Pokaż kod",
+    "hideCode": "Ukryj kod",
+    "digitsUnit": "cyfr",
+    "alnumUnit": "cyfr lub liter",
+    "codeHintTemplate": "{length} {unit}, bez spacji · {current} / {length}",
+    "amountPlaceholderCustom": "Od 10 do 150",
+    "amountPlaceholderFixed": "Wybierz kwotę",
+    "amountAriaGroup": "Dostępne kwoty",
+    "amountCustomHint": "Wybierz kwotę lub wpisz od 10 € do 150 € (z groszami).",
+    "purchaseDateLabel": "Data zakupu",
+    "purchaseTimeLabel": "Czas lokalny",
+    "purchaseHint": "Przepisz dane znajdujące się na dowodzie zakupu.",
+    "submit": "Zweryfikuj kupon",
+    "submitting": "Trwa weryfikacja...",
+    "confidentialTitle": "Twój kod jest poufny.",
+    "confidentialBody": "Przechowuj kupon i dowód zakupu z dala od osób trzecich.",
+    "checkDoneTitle": "Kontrola danych zakończona.",
+    "checkDoneBody": "Nie przeprowadzono weryfikacji kuponu ani nie wysłano żadnych danych.",
+    "errors": {
+      "selectCoupon": "Wybierz typ kuponu.",
+      "invalidCodeTemplate": "Kod musi zawierać dokładnie {length} {unit}.",
+      "invalidDate": "Podaj prawidłową datę zakupu.",
+      "invalidTime": "Podaj godzinę zakupu.",
+      "futureDate": "Data i godzina zakupu nie mogą być z przyszłości.",
+      "invalidAmount": "Wybierz prawidłową kwotę.",
+      "paysafeRange": "Kwota musi mieścić się w przedziale od 10 € do 150 €.",
+      "amountNotListed": "Wybierz jedną z dostępnych kwot dla tego kuponu."
+    },
+    "modal": {
+      "validTitle": "Kupon ważny",
+      "invalidTitle": "Kupon nieważny",
+      "validReason": "Przechowuj kupon w bezpiecznym miejscu.",
+      "invalidReason": "Twój kupon najprawdopodobniej został już wykorzystany.",
+      "couponLabel": "Kupon",
+      "amountLabel": "Kwota",
+      "purchaseLabel": "Zakup",
+      "verifiedAtLabel": "Zweryfikowano",
+      "close": "Zamknij"
+    }
+  },
+  "method": {
+    "titleLine1": "Od wpisania do wyniku.",
+    "titleLine2": "Każdy krok jest jasny.",
+    "subtitle": "Przejrzyste zasady identyfikacji kuponu, podania danych zakupu i zrozumienia weryfikacji.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Jeden kupon, jeden format.",
+        "description": "Transcash, PCS, Neosurf lub PaysafeCard: każdy format ma własne zasady znaków i nominały."
+      },
+      {
+        "number": "02",
+        "title": "Uporządkowane dane.",
+        "description": "Kod doładowania identyfikuje kupon. Wymagana długość i znaki zależą od wybranego typu."
+      },
+      {
+        "number": "03",
+        "title": "Szczegóły mają znaczenie.",
+        "description": "Znajdź wartość nominalną, datę i godzinę na paragonie, aby dokładnie opisać zakup."
+      },
+      {
+        "number": "04",
+        "title": "Wynik oparty na kontroli.",
+        "description": "Ostateczną ważność potwierdza wydawca; sam wiek zakupu lub format kodu nie wystarczą."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "ODPOWIEDZI NA PYTANIA",
+    "title": "Zanim zaczniesz",
+    "subtitle": "Przydatne informacje przed wysłaniem zgłoszenia.",
+    "items": [
+      {
+        "question": "Jakie rodzaje kuponów możemy uwierzytelnić?",
+        "answer": "Nasza platforma obejmuje główne systemy przedpłacone: alfanumeryczne kody PCS i Neosurf oraz kupony Transcash i PaysafeCard."
+      },
+      {
+        "question": "Czy sama data zakupu wystarczy do potwierdzenia?",
+        "answer": "Data zakupu to punkt wyjścia, który łączymy z dalszą analizą, aby ocenić aktualny status kuponu."
+      },
+      {
+        "question": "Co się dzieje po kliknięciu przycisku ‚Zweryfikuj’?",
+        "answer": "Przycisk uruchamia nasz silnik analizy, który weryfikuje podane dane w ramach pełnej kontroli zgłoszenia."
+      },
+      {
+        "question": "Czy mogę podać kwotę spoza listy?",
+        "answer": "Dla kompatybilnych kuponów, takich jak PaysafeCard, możesz wpisać dokładną kwotę od 10 € do 150 €."
+      },
+      {
+        "question": "Co jeśli kupon jest nieważny lub wygasł?",
+        "answer": "System natychmiast wyświetli wyraźny komunikat z powodem odrzucenia."
+      }
+    ]
+  },
+  "footer": {
+    "navHeading": "NAWIGACJA",
+    "navHome": "Strona główna",
+    "couponsHeading": "KUPONY",
+    "legal": "Copyright © 2012 Coupket. Usługa kontroli formatu i weryfikacji kuponów Transcash, PCS, Neosurf i PaysafeCard; ostateczne saldo potwierdza wydawca.",
+    "langAriaLabel": "Język"
+  }
+}

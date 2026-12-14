@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Coupket — Voucher Verification",
+    "description": "Coupket, your dedicated space for Transcash, PCS, Neosurf and PaysafeCard vouchers. Find the formats, amounts and details needed for verification."
+  },
+  "nav": {
+    "skipToForm": "Skip to form",
+    "verification": "Verification",
+    "howItWorks": "How it works",
+    "faq": "FAQ",
+    "cta": "Verify a voucher",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "ariaLabel": "Main navigation",
+    "brandAriaLabel": "Coupket, home"
+  },
+  "hero": {
+    "titleLine1": "Your vouchers,",
+    "titleLine2": "with complete",
+    "titleHighlight": "clarity.",
+    "descBefore": "Your dedicated space for ",
+    "descBrands": "Transcash, PCS, Neosurf and PaysafeCard",
+    "descAfter": " vouchers. Find the formats, amounts and details required to verify them.",
+    "primaryCta": "Go to verification",
+    "secondaryCta": "How it works",
+    "carouselLabel": "Automatic voucher preview: {brand}",
+    "phoneLabel": "Phone displaying a {brand} voucher worth {amount} euros",
+    "supportedAriaLabel": "Supported vouchers"
+  },
+  "form": {
+    "sectionTitle": "Your verification space",
+    "ariaLabel": "Voucher verification",
+    "step1Label": "Choose your voucher type",
+    "step2Label": "Top-up code",
+    "step3Label": "Declared face value",
+    "step4Label": "Purchase date and time",
+    "selectCouponFirst": "Select a voucher first",
+    "showCode": "Show code",
+    "hideCode": "Hide code",
+    "digitsUnit": "digits",
+    "alnumUnit": "digits or letters",
+    "codeHintTemplate": "{length} {unit}, no spaces · {current} / {length}",
+    "amountPlaceholderCustom": "From 10 to 150",
+    "amountPlaceholderFixed": "Choose an amount",
+    "amountAriaGroup": "Available amounts",
+    "amountCustomHint": "Choose an amount or enter between €10 and €150 (cents accepted).",
+    "purchaseDateLabel": "Purchase date",
+    "purchaseTimeLabel": "Local time",
+    "purchaseHint": "Enter the details printed on your purchase receipt.",
+    "submit": "Verify voucher",
+    "submitting": "Verifying...",
+    "confidentialTitle": "Your code is confidential.",
+    "confidentialBody": "Keep your voucher and purchase receipt out of sight.",
+    "checkDoneTitle": "Input check complete.",
+    "checkDoneBody": "No voucher verification was performed and no data was sent.",
+    "errors": {
+      "selectCoupon": "Select a voucher type.",
+      "invalidCodeTemplate": "The code must contain exactly {length} {unit}.",
+      "invalidDate": "Enter a valid purchase date.",
+      "invalidTime": "Enter the purchase time.",
+      "futureDate": "The purchase date and time cannot be in the future.",
+      "invalidAmount": "Choose a valid amount.",
+      "paysafeRange": "The amount must be between €10 and €150.",
+      "amountNotListed": "Choose one of the listed amounts for this voucher."
+    },
+    "modal": {
+      "validTitle": "Valid voucher",
+      "invalidTitle": "Invalid voucher",
+      "validReason": "Keep your voucher safely out of sight.",
+      "invalidReason": "Your voucher has most likely already been used.",
+      "couponLabel": "Voucher",
+      "amountLabel": "Amount",
+      "purchaseLabel": "Purchased",
+      "verifiedAtLabel": "Verified on",
+      "close": "Close"
+    }
+  },
+  "method": {
+    "titleLine1": "From input to result.",
+    "titleLine2": "Every step is clear.",
+    "subtitle": "A structured framework to identify your voucher, retrieve its references and understand its verification.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "One voucher, one exact format.",
+        "description": "Transcash, PCS, Neosurf or PaysafeCard: each format has its own character rules and denominations."
+      },
+      {
+        "number": "02",
+        "title": "Well-structured details.",
+        "description": "The top-up code identifies your voucher. Its expected length and characters depend on the selected format."
+      },
+      {
+        "number": "03",
+        "title": "Details that matter.",
+        "description": "Find the face value, date and time on your receipt. These details accurately describe your purchase."
+      },
+      {
+        "number": "04",
+        "title": "A verification-based result.",
+        "description": "Validity must be confirmed with the issuing service. Purchase age or code format alone are not enough."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "ANSWERS TO YOUR QUESTIONS",
+    "title": "Before you start",
+    "subtitle": "Helpful information to prepare your verification request.",
+    "items": [
+      {
+        "question": "Which types of vouchers can we authenticate?",
+        "answer": "Our platform is built to be universal. We cover all major prepaid voucher formats: including alphanumeric PCS and Neosurf codes, prepaid card systems like Transcash and PaysafeCard, as well as digital top-up vouchers."
+      },
+      {
+        "question": "Is the purchase date enough to validate the transaction?",
+        "answer": "The purchase date is an essential starting point. Our system goes beyond that single reference by cross-checking it against real-time databases to confirm the voucher lifecycle and current status as part of our multi-layer check."
+      },
+      {
+        "question": "What happens when I press the 'Verify' button?",
+        "answer": "The 'Verify' button triggers our analysis engine. It initiates a structured check combining your entered details with our validation systems, rather than relying solely on local format rules."
+      },
+      {
+        "question": "Can I submit an amount that is not listed?",
+        "answer": "Our amount check covers standard denominations. When an issuer supports custom amounts, such as PaysafeCard between €10 and €150, you can enter the exact value directly in the amount field."
+      },
+      {
+        "question": "What happens if the voucher is invalid or expired?",
+        "answer": "Our system alerts you immediately. When an inconsistency is detected (expired purchase date, wrong format, or negative status), you receive a clear summary explaining why it was rejected so you can take action."
+      }
+    ]
+  },
+  "footer": {
+    "navHeading": "NAVIGATION",
+    "navHome": "Home",
+    "couponsHeading": "VOUCHERS",
+    "legal": "Copyright © 2012 Coupket. Format check and verification service for Transcash, PCS, Neosurf and PaysafeCard vouchers; final balance confirmation remains with the issuer.",
+    "langAriaLabel": "Language"
+  }
+}

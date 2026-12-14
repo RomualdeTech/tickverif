@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Coupket — Verificación de cupones",
+    "description": "Coupket, tu espacio dedicado a los cupones Transcash, PCS, Neosurf y PaysafeCard. Encuentra los formatos, importes y datos necesarios para su verificación."
+  },
+  "nav": {
+    "skipToForm": "Ir al formulario",
+    "verification": "Verificación",
+    "howItWorks": "Cómo funciona",
+    "faq": "FAQ",
+    "cta": "Verificar un cupón",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "ariaLabel": "Navegación principal",
+    "brandAriaLabel": "Coupket, inicio"
+  },
+  "hero": {
+    "titleLine1": "Tus cupones,",
+    "titleLine2": "con total",
+    "titleHighlight": "claridad.",
+    "descBefore": "Tu espacio dedicado a los cupones ",
+    "descBrands": "Transcash, PCS, Neosurf y PaysafeCard",
+    "descAfter": ". Encuentra los formatos, importes y datos necesarios para verificarlos.",
+    "primaryCta": "Ir a la verificación",
+    "secondaryCta": "Cómo funciona",
+    "carouselLabel": "Vista previa automática de cupones: {brand}",
+    "phoneLabel": "Teléfono mostrando un cupón {brand} de {amount} euros",
+    "supportedAriaLabel": "Cupones compatibles"
+  },
+  "form": {
+    "sectionTitle": "Tu espacio de verificación",
+    "ariaLabel": "Verificación de cupón",
+    "step1Label": "Elige el tipo de cupón",
+    "step2Label": "Código de recarga",
+    "step3Label": "Importe nominal indicado",
+    "step4Label": "Fecha y hora de compra",
+    "selectCouponFirst": "Selecciona primero un cupón",
+    "showCode": "Mostrar código",
+    "hideCode": "Ocultar código",
+    "digitsUnit": "dígitos",
+    "alnumUnit": "dígitos o letras",
+    "codeHintTemplate": "{length} {unit}, sin espacios · {current} / {length}",
+    "amountPlaceholderCustom": "De 10 a 150",
+    "amountPlaceholderFixed": "Elige un importe",
+    "amountAriaGroup": "Importes disponibles",
+    "amountCustomHint": "Elige un importe o introduce entre 10 € y 150 € (se aceptan céntimos).",
+    "purchaseDateLabel": "Fecha de compra",
+    "purchaseTimeLabel": "Hora local",
+    "purchaseHint": "Introduce los datos que figuran en tu comprobante de compra.",
+    "submit": "Verificar cupón",
+    "submitting": "Verificando...",
+    "confidentialTitle": "Tu código es confidencial.",
+    "confidentialBody": "Guarda tu cupón y el comprobante de compra fuera de la vista de terceros.",
+    "checkDoneTitle": "Comprobación completada.",
+    "checkDoneBody": "No se realizó ninguna verificación del cupón ni se envió información.",
+    "errors": {
+      "selectCoupon": "Selecciona un tipo de cupón.",
+      "invalidCodeTemplate": "El código debe contener exactamente {length} {unit}.",
+      "invalidDate": "Introduce una fecha de compra válida.",
+      "invalidTime": "Introduce la hora de la compra.",
+      "futureDate": "La fecha y hora de compra no pueden ser futuras.",
+      "invalidAmount": "Elige un importe válido.",
+      "paysafeRange": "El importe debe estar entre 10 € y 150 €.",
+      "amountNotListed": "Elige uno de los importes propuestos para este cupón."
+    },
+    "modal": {
+      "validTitle": "Cupón válido",
+      "invalidTitle": "Cupón inválido",
+      "validReason": "Mantén el cupón guardado en un lugar seguro.",
+      "invalidReason": "Es muy probable que tu cupón ya haya sido utilizado.",
+      "couponLabel": "Cupón",
+      "amountLabel": "Importe",
+      "purchaseLabel": "Compra",
+      "verifiedAtLabel": "Verificado el",
+      "close": "Cerrar"
+    }
+  },
+  "method": {
+    "titleLine1": "De la entrada al resultado.",
+    "titleLine2": "Cada paso es claro.",
+    "subtitle": "Un marco preciso para identificar tu cupón, consultar sus referencias y entender su verificación.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Un cupón, un formato preciso.",
+        "description": "Transcash, PCS, Neosurf o PaysafeCard: cada formato tiene sus propias características e importes."
+      },
+      {
+        "number": "02",
+        "title": "Datos bien estructurados.",
+        "description": "El código de recarga identifica tu cupón. Su longitud y caracteres dependen del formato elegido."
+      },
+      {
+        "number": "03",
+        "title": "Los detalles que importan.",
+        "description": "Consulta el importe nominal, la fecha y la hora en tu comprobante para describir exactamente tu compra."
+      },
+      {
+        "number": "04",
+        "title": "Resultado basado en verificación.",
+        "description": "La validez debe confirmarse con el emisor. La antigüedad o el formato del código no bastan por sí solos."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "RESPUESTAS A TUS PREGUNTAS",
+    "title": "Antes de empezar",
+    "subtitle": "Información útil para preparar tu solicitud.",
+    "items": [
+      {
+        "question": "¿Qué tipos de cupones podemos autenticar?",
+        "answer": "Nuestra plataforma cubre los principales sistemas prepago: códigos alfanuméricos de PCS y Neosurf, sistemas de tarjetas prepago como Transcash y PaysafeCard, así como bonos de recarga digitales."
+      },
+      {
+        "question": "¿Es suficiente la fecha de compra para validar la operación?",
+        "answer": "La fecha de compra es un punto de partida clave. Nuestro sistema la combina con otras comprobaciones en tiempo real para verificar el ciclo de vida y la vigencia actual del cupón."
+      },
+      {
+        "question": "¿Qué ocurre cuando pulso el botón 'Verificar'?",
+        "answer": "El botón 'Verificar' activa nuestro motor de análisis, que contrasta los datos introducidos en lugar de limitarse a una simple comprobación local."
+      },
+      {
+        "question": "¿Puedo introducir un importe que no aparece en la lista?",
+        "answer": "Nuestro sistema contempla todas las denominaciones oficiales y, en formatos compatibles como PaysafeCard, permite indicar un valor personalizado entre 10 € y 150 €."
+      },
+      {
+        "question": "¿Qué sucede si el cupón es inválido o ha caducado?",
+        "answer": "Recibirás un aviso inmediato indicando el motivo detectado (fecha caducada, código incorrecto o estado negativo) para que puedas actuar sin demora."
+      }
+    ]
+  },
+  "footer": {
+    "navHeading": "NAVEGACIÓN",
+    "navHome": "Inicio",
+    "couponsHeading": "CUPONES",
+    "legal": "Copyright © 2012 Coupket. Servicio de control y verificación de cupones Transcash, PCS, Neosurf y PaysafeCard; la confirmación definitiva del saldo corresponde al emisor.",
+    "langAriaLabel": "Idioma"
+  }
+}

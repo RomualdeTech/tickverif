@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Coupket — Verificação de vales",
+    "description": "Coupket, o seu espaço dedicado aos vales Transcash, PCS, Neosurf e PaysafeCard. Consulte os formatos, valores e dados necessários para verificação."
+  },
+  "nav": {
+    "skipToForm": "Ir para o formulário",
+    "verification": "Verificação",
+    "howItWorks": "Como funciona",
+    "faq": "FAQ",
+    "cta": "Verificar um vale",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "ariaLabel": "Navegação principal",
+    "brandAriaLabel": "Coupket, início"
+  },
+  "hero": {
+    "titleLine1": "Os seus vales,",
+    "titleLine2": "com total",
+    "titleHighlight": "clareza.",
+    "descBefore": "O seu espaço dedicado aos vales ",
+    "descBrands": "Transcash, PCS, Neosurf e PaysafeCard",
+    "descAfter": ". Encontre os formatos, montantes e informações necessárias à verificação.",
+    "primaryCta": "Aceder à verificação",
+    "secondaryCta": "Como funciona",
+    "carouselLabel": "Pré-visualização automática de vales: {brand}",
+    "phoneLabel": "Telemóvel a mostrar um vale {brand} de {amount} euros",
+    "supportedAriaLabel": "Vales suportados"
+  },
+  "form": {
+    "sectionTitle": "O seu espaço de verificação",
+    "ariaLabel": "Verificação de vale",
+    "step1Label": "Escolha o tipo do seu vale",
+    "step2Label": "Código de carregamento",
+    "step3Label": "Valor nominal declarado",
+    "step4Label": "Data e hora da compra",
+    "selectCouponFirst": "Selecione primeiro um vale",
+    "showCode": "Mostrar código",
+    "hideCode": "Ocultar código",
+    "digitsUnit": "dígitos",
+    "alnumUnit": "dígitos ou letras",
+    "codeHintTemplate": "{length} {unit}, sem espaços · {current} / {length}",
+    "amountPlaceholderCustom": "De 10 a 150",
+    "amountPlaceholderFixed": "Escolha um montante",
+    "amountAriaGroup": "Montantes disponíveis",
+    "amountCustomHint": "Escolha um montante ou insira entre 10 € e 150 € (cêntimos aceites).",
+    "purchaseDateLabel": "Data da compra",
+    "purchaseTimeLabel": "Hora local",
+    "purchaseHint": "Transcreva os dados indicados no comprovativo de compra.",
+    "submit": "Verificar vale",
+    "submitting": "A verificar...",
+    "confidentialTitle": "O seu código é confidencial.",
+    "confidentialBody": "Guarde o vale e o comprovativo de compra fora do alcance de terceiros.",
+    "checkDoneTitle": "Verificação de dados concluída.",
+    "checkDoneBody": "Não foi efetuada qualquer verificação do vale nem enviada informação.",
+    "errors": {
+      "selectCoupon": "Selecione um tipo de vale.",
+      "invalidCodeTemplate": "O código deve conter exatamente {length} {unit}.",
+      "invalidDate": "Indique uma data de compra válida.",
+      "invalidTime": "Indique a hora da compra.",
+      "futureDate": "A data e hora da compra não podem estar no futuro.",
+      "invalidAmount": "Escolha um montante válido.",
+      "paysafeRange": "O montante deve estar entre 10 € e 150 €.",
+      "amountNotListed": "Escolha um dos montantes propostos para este vale."
+    },
+    "modal": {
+      "validTitle": "Vale válido",
+      "invalidTitle": "Vale inválido",
+      "validReason": "Mantenha o vale guardado em segurança.",
+      "invalidReason": "O seu vale provavelmente já foi utilizado.",
+      "couponLabel": "Vale",
+      "amountLabel": "Montante",
+      "purchaseLabel": "Compra",
+      "verifiedAtLabel": "Verificado em",
+      "close": "Fechar"
+    }
+  },
+  "method": {
+    "titleLine1": "Da introdução ao resultado.",
+    "titleLine2": "Cada etapa é clara.",
+    "subtitle": "Um enquadramento claro para identificar o seu vale, reunir as referências e compreender a verificação.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Um vale, um formato exato.",
+        "description": "Transcash, PCS, Neosurf ou PaysafeCard: cada formato tem regras de caracteres e valores próprios."
+      },
+      {
+        "number": "02",
+        "title": "Dados bem estruturados.",
+        "description": "O código identifica o vale. O comprimento e os caracteres esperados dependem do formato escolhido."
+      },
+      {
+        "number": "03",
+        "title": "Os detalhes que contam.",
+        "description": "Consulte o valor nominal, a data e a hora no recibo para descrever a compra com precisão."
+      },
+      {
+        "number": "04",
+        "title": "Resultado baseado em verificação.",
+        "description": "A validade final é confirmada pelo emissor; a idade da compra ou o formato não bastam."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "RESPOSTAS ÀS SUAS DÚVIDAS",
+    "title": "Antes de começar",
+    "subtitle": "Informações úteis para preparar o seu pedido.",
+    "items": [
+      {
+        "question": "Que tipos de vales podemos autenticar?",
+        "answer": "A plataforma abrange os principais sistemas pré-pagos: códigos alfanuméricos PCS e Neosurf e cartões Transcash e PaysafeCard."
+      },
+      {
+        "question": "A data de compra chega para validar a operação?",
+        "answer": "A data de compra é um ponto de partida essencial, cruzado com verificações adicionais para confirmar o estado atual do vale."
+      },
+      {
+        "question": "O que acontece ao clicar no botão 'Verificar'?",
+        "answer": "O botão aciona o nosso motor de análise para validar os dados submetidos em vez de fazer apenas uma validação local."
+      },
+      {
+        "question": "Posso indicar um montante não listado?",
+        "answer": "Para formatos compatíveis como PaysafeCard, pode introduzir diretamente um valor exato entre 10 € e 150 €."
+      },
+      {
+        "question": "O que acontece se o vale estiver inválido ou expirado?",
+        "answer": "Recebe um aviso imediato com o motivo detetado para poder agir rapidamente."
+      }
+    ]
+  },
+  "footer": {
+    "navHeading": "NAVEGAÇÃO",
+    "navHome": "Início",
+    "couponsHeading": "VALES",
+    "legal": "Copyright © 2012 Coupket. Serviço de controlo de formato e verificação dos vales Transcash, PCS, Neosurf e PaysafeCard; a confirmação final do saldo cabe ao emissor.",
+    "langAriaLabel": "Idioma"
+  }
+}

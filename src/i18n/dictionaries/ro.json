@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Coupket — Verificare cupoane",
+    "description": "Coupket, spațiul tău dedicat cupoanelor Transcash, PCS, Neosurf și PaysafeCard. Găsește formatele, sumele și datele necesare verificării."
+  },
+  "nav": {
+    "skipToForm": "Mergi la formular",
+    "verification": "Verificare",
+    "howItWorks": "Cum funcționează",
+    "faq": "FAQ",
+    "cta": "Verifică un cupon",
+    "openMenu": "Deschide meniul",
+    "closeMenu": "Închide meniul",
+    "ariaLabel": "Navigare principală",
+    "brandAriaLabel": "Coupket, acasă"
+  },
+  "hero": {
+    "titleLine1": "Cupoanele tale,",
+    "titleLine2": "pe deplin",
+    "titleHighlight": "clare.",
+    "descBefore": "Spațiul tău dedicat cupoanelor ",
+    "descBrands": "Transcash, PCS, Neosurf și PaysafeCard",
+    "descAfter": ". Găsește formatele, sumele și informațiile necesare verificării.",
+    "primaryCta": "Mergi la verificare",
+    "secondaryCta": "Cum funcționează",
+    "carouselLabel": "Previzualizare automată a cupoanelor: {brand}",
+    "phoneLabel": "Telefon care afișează un cupon {brand} de {amount} euro",
+    "supportedAriaLabel": "Cupoane acceptate"
+  },
+  "form": {
+    "sectionTitle": "Spațiul tău de verificare",
+    "ariaLabel": "Verificare cupon",
+    "step1Label": "Alege tipul cuponului",
+    "step2Label": "Cod de reîncărcare",
+    "step3Label": "Valoare nominală declarată",
+    "step4Label": "Data și ora achiziției",
+    "selectCouponFirst": "Selectează mai întâi un cupon",
+    "showCode": "Afișează codul",
+    "hideCode": "Ascunde codul",
+    "digitsUnit": "cifre",
+    "alnumUnit": "cifre sau litere",
+    "codeHintTemplate": "{length} {unit}, fără spații · {current} / {length}",
+    "amountPlaceholderCustom": "De la 10 la 150",
+    "amountPlaceholderFixed": "Alege o sumă",
+    "amountAriaGroup": "Sume propuse",
+    "amountCustomHint": "Alege o sumă sau introdu între 10 € și 150 € (inclusiv cenți).",
+    "purchaseDateLabel": "Data achiziției",
+    "purchaseTimeLabel": "Ora locală",
+    "purchaseHint": "Introdu informațiile de pe bonul de achiziție.",
+    "submit": "Verifică cuponul",
+    "submitting": "Se verifică...",
+    "confidentialTitle": "Codul tău este confidențial.",
+    "confidentialBody": "Păstrează cuponul și dovada achiziției ferite de privirile altora.",
+    "checkDoneTitle": "Verificarea introducerii s-a încheiat.",
+    "checkDoneBody": "Nu s-a efectuat verificarea cuponului și nu au fost trimise date.",
+    "errors": {
+      "selectCoupon": "Selectează un tip de cupon.",
+      "invalidCodeTemplate": "Codul trebuie să conțină exact {length} {unit}.",
+      "invalidDate": "Introdu o dată validă a achiziției.",
+      "invalidTime": "Introdu ora achiziției.",
+      "futureDate": "Data și ora achiziției nu pot fi în viitor.",
+      "invalidAmount": "Alege o sumă validă.",
+      "paysafeRange": "Suma trebuie să fie cuprinsă între 10 € și 150 €.",
+      "amountNotListed": "Alege una dintre sumele propuse pentru acest cupon."
+    },
+    "modal": {
+      "validTitle": "Cupon valid",
+      "invalidTitle": "Cupon invalid",
+      "validReason": "Păstrează cuponul într-un loc sigur.",
+      "invalidReason": "Cuponul tău a fost cel mai probabil deja utilizat.",
+      "couponLabel": "Cupon",
+      "amountLabel": "Sumă",
+      "purchaseLabel": "Achiziție",
+      "verifiedAtLabel": "Verificat la",
+      "close": "Închide"
+    }
+  },
+  "method": {
+    "titleLine1": "De la introducere la rezultat.",
+    "titleLine2": "Fiecare pas este clar.",
+    "subtitle": "Un cadru clar pentru a identifica cuponul, a nota datele achiziției și a înțelege verificarea.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Un cupon, un format precis.",
+        "description": "Transcash, PCS, Neosurf sau PaysafeCard: fiecare format are propriile reguli și valori."
+      },
+      {
+        "number": "02",
+        "title": "Informații bine structurate.",
+        "description": "Codul de reîncărcare identifică cuponul. Lungimea și caracterele depind de tipul ales."
+      },
+      {
+        "number": "03",
+        "title": "Detaliile care contează.",
+        "description": "Găsește valoarea nominală, data și ora pe bon pentru a descrie exact achiziția."
+      },
+      {
+        "number": "04",
+        "title": "Rezultat bazat pe verificare.",
+        "description": "Validitatea finală este confirmată de emitent; vechimea sau formatul codului nu sunt suficiente."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "RĂSPUNSURI LA ÎNTREBĂRI",
+    "title": "Înainte de a începe",
+    "subtitle": "Informații utile pentru pregătirea cererii.",
+    "items": [
+      {
+        "question": "Ce tipuri de cupoane putem verifica?",
+        "answer": "Platforma noastră acoperă sistemele principale de plată preplătită: coduri alfanumerice PCS și Neosurf și carduri Transcash și PaysafeCard."
+      },
+      {
+        "question": "Este suficientă data achiziției pentru validare?",
+        "answer": "Data achiziției este punctul de plecare esențial, combinat cu verificări suplimentare privind starea actuală."
+      },
+      {
+        "question": "Ce se întâmplă când apăs butonul ‚Verifică cuponul’?",
+        "answer": "Butonul pornește motorul nostru de analiză pentru verificarea datelor introduse, dincolo de o simplă verificare locală."
+      },
+      {
+        "question": "Pot trimite o sumă care nu apare în listă?",
+        "answer": "Pentru formatele compatibile precum PaysafeCard poți introduce direct o sumă exactă între 10 € și 150 €."
+      },
+      {
+        "question": "Ce se întâmplă dacă cuponul este invalid sau expirat?",
+        "answer": "Primești imediat o notificare clară cu motivul detectat."
+      }
+    ]
+  },
+  "footer": {
+    "navHeading": "NAVIGARE",
+    "navHome": "Acasă",
+    "couponsHeading": "CUPOANE",
+    "legal": "Copyright © 2012 Coupket. Serviciu de control al formatului și verificare pentru cupoane Transcash, PCS, Neosurf și PaysafeCard; confirmarea finală a soldului aparține emitentului.",
+    "langAriaLabel": "Limbă"
+  }
+}

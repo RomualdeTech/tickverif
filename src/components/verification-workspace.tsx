@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { Dictionary } from "@/i18n/get-dictionary";
+import { getIntlLocale, type Locale } from "@/i18n/locales";
 import { COUPONS, validateAmount, type CouponId } from "@/lib/coupons";
 import { Icon } from "./icon";
-import { CouponBrandIcon } from "./coupon-brand-icon";
 
 type InputErrors = Partial<
   Record<"coupon" | "code" | "amount" | "date" | "time", string>
@@ -18,12 +19,68 @@ type VerificationResult = {
   amount: string;
 };
 
+const SELECT_COUPON_EVENT = "coupket:select-coupon";
+const COUPON_CHANGED_EVENT = "coupket:coupon-changed";
+
+/** Footer links that scroll to the verification form and select the chosen coupon type. */
+export function FooterCouponLinks() {
+  const [activeCoupon, setActiveCoupon] = useState<CouponId | null>(null);
+
+  useEffect(() => {
+    const onCouponChanged = (event: Event) => {
+      setActiveCoupon((event as CustomEvent<CouponId | null>).detail);
+    };
+    window.addEventListener(COUPON_CHANGED_EVENT, onCouponChanged);
+    return () =>
+      window.removeEventListener(COUPON_CHANGED_EVENT, onCouponChanged);
+  }, []);
+
+  return (
+    <ul>
+      {COUPONS.map((item) => {
+        const isActive = activeCoupon === item.id;
+        return (
+          <li key={item.id}>
+            <a
+              href="#verification"
+              className={isActive ? "is-active" : undefined}
+              aria-current={isActive ? "true" : undefined}
+              onClick={(event) => {
+                window.dispatchEvent(
+                  new CustomEvent<CouponId>(SELECT_COUPON_EVENT, {
+                    detail: item.id,
+                  }),
+                );
+                window.dispatchEvent(
+                  new CustomEvent<string>("coupket:section-target", {
+                    detail: "verification",
+                  }),
+                );
+                if (window.location.hash === "#verification") {
+                  event.preventDefault();
+                  document
+                    .getElementById("verification")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
+            >
+              {item.name}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function VerificationWorkspace({
+  locale,
+  labels,
   children,
-  availableIcons,
 }: {
+  locale: Locale;
+  labels: Dictionary["form"];
   children: React.ReactNode;
-  availableIcons: string[];
 }) {
   const [selectedId, setSelectedId] = useState<CouponId | null>(null);
   const [amount, setAmount] = useState("");
@@ -41,32 +98,104 @@ export function VerificationWorkspace({
   const dateRef = useRef<HTMLInputElement>(null);
   const timeRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const coupon = COUPONS.find((item) => item.id === selectedId);
   const customAmount = coupon?.id === "paysafecard";
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (resultPopup) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [resultPopup]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+    let pressedOutside = false;
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      );
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      pressedOutside = isOutside(e);
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (pressedOutside && isOutside(e)) dialog.close();
+      pressedOutside = false;
+    };
+    dialog.addEventListener("pointerdown", onPointerDown);
+    dialog.addEventListener("pointerup", onPointerUp);
+    return () => {
+      dialog.removeEventListener("pointerdown", onPointerDown);
+      dialog.removeEventListener("pointerup", onPointerUp);
+    };
+  }, [resultPopup]);
+
+  useEffect(() => {
+    const onSelectCoupon = (event: Event) => {
+      const couponId = (event as CustomEvent<CouponId>).detail;
+      if (COUPONS.some((item) => item.id === couponId)) {
+        selectCoupon(couponId);
+      }
+    };
+    window.addEventListener(SELECT_COUPON_EVENT, onSelectCoupon);
+    return () => window.removeEventListener(SELECT_COUPON_EVENT, onSelectCoupon);
+  }, []);
+
+  function selectCoupon(id: CouponId) {
+    setSelectedId(id);
+    window.dispatchEvent(
+      new CustomEvent<CouponId | null>(COUPON_CHANGED_EVENT, { detail: id }),
+    );
+    setAmount("");
+    setAmountError(null);
+    setErrors({});
+    setChecked(false);
+    setPinLength(0);
+    setShowPin(false);
+    if (codeRef.current) codeRef.current.value = "";
+  }
 
   function checkInputs() {
     setChecked(false);
     const nextErrors: InputErrors = {};
-    if (!coupon) nextErrors.coupon = "Sélectionnez un type de coupon.";
+    if (!coupon) nextErrors.coupon = labels.errors.selectCoupon;
     if (coupon && !codeRef.current?.validity.valid) {
-      nextErrors.code = `Le code doit contenir exactement ${coupon.length} ${coupon.numeric ? "chiffres" : "chiffres ou lettres"}.`;
+      const unit = coupon.numeric ? labels.digitsUnit : labels.alnumUnit;
+      nextErrors.code = labels.errors.invalidCodeTemplate
+        .replace("{length}", String(coupon.length))
+        .replace("{unit}", unit);
     }
-    const invalidAmount = coupon ? validateAmount(coupon, amount) : null;
+    const invalidAmount = coupon
+      ? validateAmount(coupon, amount, {
+          invalidAmount: labels.errors.invalidAmount,
+          paysafeRange: labels.errors.paysafeRange,
+          amountNotListed: labels.errors.amountNotListed,
+        })
+      : null;
     setAmountError(invalidAmount);
     if (invalidAmount) nextErrors.amount = invalidAmount;
     if (!dateRef.current?.validity.valid)
-      nextErrors.date = "Renseignez une date d’achat valide.";
+      nextErrors.date = labels.errors.invalidDate;
     if (!timeRef.current?.validity.valid)
-      nextErrors.time = "Renseignez l’heure de l’achat.";
+      nextErrors.time = labels.errors.invalidTime;
     if (!nextErrors.date && !nextErrors.time) {
       const purchase = new Date(
         `${dateRef.current?.value}T${timeRef.current?.value}:00`,
       );
       if (!Number.isFinite(purchase.getTime()))
-        nextErrors.date = "Renseignez une date d’achat valide.";
+        nextErrors.date = labels.errors.invalidDate;
       else if (purchase.getTime() > Date.now())
-        nextErrors.date =
-          "La date et l’heure de l’achat ne peuvent pas être dans le futur.";
+        nextErrors.date = labels.errors.futureDate;
     }
     setErrors(nextErrors);
     const firstError = Object.keys(nextErrors)[0];
@@ -85,6 +214,9 @@ export function VerificationWorkspace({
 
   function resetForm() {
     setSelectedId(null);
+    window.dispatchEvent(
+      new CustomEvent<CouponId | null>(COUPON_CHANGED_EVENT, { detail: null }),
+    );
     setAmount("");
     setAmountError(null);
     setErrors({});
@@ -110,9 +242,7 @@ export function VerificationWorkspace({
 
     const result: VerificationResult = {
       valid,
-      reason: valid
-        ? "Conservez le coupon à l’abri des regards."
-        : "Votre coupon a sûrement déjà été utilisé.",
+      reason: valid ? labels.modal.validReason : labels.modal.invalidReason,
       verifiedAt: now,
       purchase,
       couponName: coupon.name,
@@ -151,24 +281,14 @@ export function VerificationWorkspace({
         className="verification-section section-anchor"
       >
         <div className="container">
-          <div className="section-heading centered">
-            <span className="eyebrow">
-              <Icon name="terminal" /> VOTRE ESPACE DE VÉRIFICATION
-            </span>
-            <h2>
-              Chaque coupon mérite
-              <br className="mobile-break" /> une réponse claire.
-            </h2>
-            <p>
-              Le format, le montant et les références de votre achat réunis dans
-              un même espace.
-            </p>
+          <div className="centered verification-header">
+            <h2 className="verification-title">{labels.sectionTitle}</h2>
           </div>
           <section
             ref={panelRef}
             className="verification-panel"
             role="form"
-            aria-label="Vérification de coupon"
+            aria-label={labels.ariaLabel}
             onInput={() => {
               setChecked(false);
               setErrors({});
@@ -184,23 +304,12 @@ export function VerificationWorkspace({
               }
             }}
           >
-            <div className="panel-heading">
-              <div className="panel-title">
-                <span className="terminal-icon">
-                  <Icon name="terminal" />
-                </span>
-                <div>
-                  <h3>Vérifier un coupon</h3>
-                  <p>Un parcours simple, en quatre étapes.</p>
-                </div>
-              </div>
-            </div>
             <fieldset
               className="coupon-fieldset"
               aria-describedby="coupon-error"
             >
               <legend>
-                <span className="step-number">01</span> Choisissez votre coupon
+                <span className="step-number">01</span> {labels.step1Label}
               </legend>
               <div className="coupon-options">
                 {COUPONS.map((item) => (
@@ -214,35 +323,12 @@ export function VerificationWorkspace({
                       name="couponId"
                       value={item.id}
                       checked={selectedId === item.id}
-                      onChange={() => {
-                        setSelectedId(item.id);
-                        setAmount("");
-                        setAmountError(null);
-                        setErrors({});
-                        setChecked(false);
-                        setPinLength(0);
-                        setShowPin(false);
-                        if (codeRef.current) codeRef.current.value = "";
-                      }}
+                      onChange={() => selectCoupon(item.id)}
                     />
-                    <span className="coupon-option-top">
-                      <CouponBrandIcon
-                        coupon={item}
-                        available={availableIcons.includes(item.icon)}
-                      />
-                      <span className="radio-indicator">
-                        {selectedId === item.id && <Icon name="check" />}
-                      </span>
+                    <span className="radio-indicator" aria-hidden="true">
+                      {selectedId === item.id && <Icon name="check" />}
                     </span>
-                    <strong>{item.name}</strong>
-                    <span className="coupon-option-type">
-                      Coupon de recharge
-                    </span>
-                    <span className="coupon-option-bottom">
-                      {item.length}{" "}
-                      {item.numeric ? "chiffres" : "chiffres ou lettres"}
-                      <Icon name="ticket" />
-                    </span>
+                    <span className="coupon-option-label">{item.name}</span>
                   </label>
                 ))}
               </div>
@@ -253,8 +339,7 @@ export function VerificationWorkspace({
             <div className="form-row code-row">
               <div className="field-group">
                 <label htmlFor="coupon-code">
-                  <span className="step-number">02</span> Code PIN de
-                  rechargement
+                  <span className="step-number">02</span> {labels.step2Label}
                 </label>
                 <div className="input-wrap code-input">
                   <input
@@ -286,11 +371,9 @@ export function VerificationWorkspace({
                       setErrors((current) => ({ ...current, code: undefined }));
                     }}
                     placeholder={
-                      coupon
-                        ? `${coupon.length} ${coupon.numeric ? "chiffres" : "chiffres ou lettres"}`
-                        : "Sélectionnez d’abord un coupon"
+                      coupon ? coupon.exampleCode : labels.selectCouponFirst
                     }
-                    aria-describedby="code-hint code-error"
+                    aria-describedby={coupon ? "code-hint code-error" : "code-error"}
                     aria-invalid={!!errors.code}
                     style={{
                       WebkitTextSecurity: showPin ? "none" : "disc",
@@ -299,46 +382,33 @@ export function VerificationWorkspace({
                   />
                   <button
                     type="button"
+                    className="pin-toggle-button"
                     onClick={() => setShowPin(!showPin)}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      padding: 0,
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      color: "inherit",
-                    }}
-                    aria-label={showPin ? "Masquer le code" : "Afficher le code"}
+                    aria-label={showPin ? labels.hideCode : labels.showCode}
                   >
                     <Icon name={showPin ? "eye" : "lock"} />
                   </button>
                 </div>
-                <p className="field-hint" id="code-hint">
-                  {coupon
-                    ? `${coupon.length} ${coupon.numeric ? "chiffres" : "chiffres ou lettres"}, sans espaces · ${pinLength} / ${coupon.length}`
-                    : "Choisissez un coupon pour afficher le format attendu."}
-                </p>
+                {coupon && (
+                  <p className="field-hint" id="code-hint">
+                    {labels.codeHintTemplate
+                      .replaceAll("{length}", String(coupon.length))
+                      .replace(
+                        "{unit}",
+                        coupon.numeric ? labels.digitsUnit : labels.alnumUnit,
+                      )
+                      .replace("{current}", String(pinLength))}
+                  </p>
+                )}
                 <p className="field-error" id="code-error">
                   {errors.code}
                 </p>
               </div>
-              <aside className="code-note">
-                <Icon name="shield" />
-                <div>
-                  <strong>Votre code est confidentiel.</strong>
-                  <p>
-                    Conservez votre coupon et son justificatif d’achat à l’abri
-                    des regards.
-                  </p>
-                </div>
-              </aside>
             </div>
             <div className="form-row purchase-row">
               <div className="field-group">
                 <label htmlFor="amount">
-                  <span className="step-number">03</span> Montant nominal
-                  annoncé
+                  <span className="step-number">03</span> {labels.step3Label}
                 </label>
                 <div className="input-wrap amount-input">
                   <input
@@ -355,24 +425,34 @@ export function VerificationWorkspace({
                     onBlur={() =>
                       coupon &&
                       amount &&
-                      setAmountError(validateAmount(coupon, amount))
+                      setAmountError(
+                        validateAmount(coupon, amount, {
+                          invalidAmount: labels.errors.invalidAmount,
+                          paysafeRange: labels.errors.paysafeRange,
+                          amountNotListed: labels.errors.amountNotListed,
+                        }),
+                      )
                     }
                     placeholder={
-                      customAmount ? "De 10 à 150" : "Choisissez un montant"
+                      customAmount
+                        ? labels.amountPlaceholderCustom
+                        : labels.amountPlaceholderFixed
                     }
                     aria-invalid={!!amountError}
-                    aria-describedby="amount-hint amount-error"
+                    aria-describedby={
+                      customAmount ? "amount-hint amount-error" : "amount-error"
+                    }
                   />
                   <span>EUR (€)</span>
                   {!customAmount && <Icon name="lock" />}
                 </div>
-                <div
-                  className="amount-options"
-                  role="group"
-                  aria-label="Montants proposés"
-                >
-                  {coupon ? (
-                    coupon.amounts.map((value) => (
+                {coupon && (
+                  <div
+                    className="amount-options"
+                    role="group"
+                    aria-label={labels.amountAriaGroup}
+                  >
+                    {coupon.amounts.map((value) => (
                       <button
                         key={value}
                         type="button"
@@ -387,31 +467,26 @@ export function VerificationWorkspace({
                       >
                         {value} €
                       </button>
-                    ))
-                  ) : (
-                    <span className="amount-placeholder">
-                      Les montants s’afficheront après votre sélection.
-                    </span>
-                  )}
-                </div>
-                <p className="field-hint" id="amount-hint">
-                  {customAmount
-                    ? "Choisissez un montant ou saisissez entre 10 € et 150 € (centimes acceptés)."
-                    : "Sélectionnez une valeur parmi les montants proposés."}
-                </p>
+                    ))}
+                  </div>
+                )}
+                {customAmount && (
+                  <p className="field-hint" id="amount-hint">
+                    {labels.amountCustomHint}
+                  </p>
+                )}
                 <p className="field-error" id="amount-error">
                   {amountError}
                 </p>
               </div>
               <fieldset className="purchase-fields">
                 <legend>
-                  <span className="step-number">04</span> Date et heure de
-                  l’achat
+                  <span className="step-number">04</span> {labels.step4Label}
                 </legend>
                 <div className="date-time-inputs">
                   <div>
                     <label className="sub-label" htmlFor="purchase-date">
-                      Date de l’achat
+                      {labels.purchaseDateLabel}
                     </label>
                     <div className="input-wrap">
                       <input
@@ -429,7 +504,7 @@ export function VerificationWorkspace({
                   </div>
                   <div>
                     <label className="sub-label" htmlFor="purchase-time">
-                      Heure locale
+                      {labels.purchaseTimeLabel}
                     </label>
                     <div className="input-wrap">
                       <input
@@ -447,8 +522,7 @@ export function VerificationWorkspace({
                   </div>
                 </div>
                 <p className="field-hint" id="purchase-hint">
-                  <Icon name="calendar" /> Reportez les informations figurant
-                  sur votre justificatif d’achat.
+                  {labels.purchaseHint}
                 </p>
               </fieldset>
             </div>
@@ -458,18 +532,15 @@ export function VerificationWorkspace({
               onClick={verifyAndSend}
               disabled={isSending}
             >
-              <Icon name="shield" />{" "}
-              {isSending ? "Vérification en cours..." : "Vérifier le coupon"}{" "}
-              <Icon name="arrow" />
+              {isSending ? labels.submitting : labels.submit}
             </button>
-            <div className="form-reassurance">
+            <p className="form-reassurance">
+              <Icon name="shield" />
               <span>
-                <Icon name="ticket" /> Uniquement les coupons de recharge
+                <strong>{labels.confidentialTitle}</strong>{" "}
+                {labels.confidentialBody}
               </span>
-              <span>
-                <Icon name="eye" /> Aucune information transmise
-              </span>
-            </div>
+            </p>
             {checked && (
               <div
                 className="input-check-result"
@@ -479,11 +550,8 @@ export function VerificationWorkspace({
               >
                 <Icon name="check" />
                 <div>
-                  <strong>Contrôle de saisie terminé.</strong>
-                  <p>
-                    Aucune vérification du coupon n’a été effectuée et aucune
-                    information n’a été envoyée.
-                  </p>
+                  <strong>{labels.checkDoneTitle}</strong>
+                  <p>{labels.checkDoneBody}</p>
                 </div>
               </div>
             )}
@@ -491,204 +559,71 @@ export function VerificationWorkspace({
         </div>
       </section>
 
-      {resultPopup && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0,0,0,0.5)",
-            backdropFilter: "blur(4px)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            zIndex: 9999,
-            padding: "20px",
-          }}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setResultPopup(null);
-          }}
-        >
-          <div
-            style={{
-              background: "#ffffff",
-              borderRadius: "8px",
-              maxWidth: "460px",
-              width: "100%",
-              padding: "32px",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.2)",
-              borderTop: `4px solid ${resultPopup.valid ? "#10b981" : "#ef4444"}`,
-              fontFamily: "inherit",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "8px" }}>
-              <span
-                style={{
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "50%",
-                  display: "grid",
-                  placeItems: "center",
-                  background: resultPopup.valid ? "#d1fae5" : "#fee2e2",
-                  color: resultPopup.valid ? "#10b981" : "#ef4444",
-                  fontSize: "24px",
-                  fontWeight: "bold",
-                }}
-              >
+      <dialog
+        ref={dialogRef}
+        className={`result-modal ${resultPopup?.valid ? "is-valid" : "is-invalid"}`}
+        aria-labelledby="result-dialog-title"
+        onClose={() => setResultPopup(null)}
+        {...({ closedby: "any" } as Record<string, string>)}
+      >
+        {resultPopup && (
+          <div className="result-modal-content">
+            <div className="result-modal-header">
+              <span className="result-modal-badge" aria-hidden="true">
                 {resultPopup.valid ? "✓" : "✕"}
               </span>
-              <h2
-                style={{
-                  margin: 0,
-                  fontSize: "1.5rem",
-                  color: resultPopup.valid ? "#065f46" : "#991b1b",
-                }}
-              >
-                {resultPopup.valid ? "Coupon valide" : "Coupon invalide"}
-              </h2>
+              <h1 id="result-dialog-title" className="result-modal-title">
+                {resultPopup.valid
+                  ? labels.modal.validTitle
+                  : labels.modal.invalidTitle}
+              </h1>
             </div>
-            
-            <p style={{ margin: "0 0 24px", color: "#4b5563", fontSize: "1rem" }}>
-              {resultPopup.reason}
-            </p>
 
-            <div
-              style={{
-                background: "#f9fafb",
-                border: "1px solid #e5e7eb",
-                borderRadius: "8px",
-                padding: "16px",
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "16px",
-                marginBottom: "24px",
-              }}
-            >
-              <div>
-                <span style={{ display: "block", fontSize: "0.75rem", color: "#6b7280", textTransform: "uppercase", fontWeight: 600, marginBottom: "4px" }}>Coupon</span>
-                <span style={{ fontWeight: 600, color: "#111827" }}>{resultPopup.couponName}</span>
+            <p className="result-modal-reason">{resultPopup.reason}</p>
+
+            <div className="result-modal-grid">
+              <div className="result-modal-item">
+                <span>{labels.modal.couponLabel}</span>
+                <strong>{resultPopup.couponName}</strong>
               </div>
-              <div>
-                <span style={{ display: "block", fontSize: "0.75rem", color: "#6b7280", textTransform: "uppercase", fontWeight: 600, marginBottom: "4px" }}>Montant</span>
-                <span style={{ fontWeight: 600, color: "#111827" }}>{resultPopup.amount} €</span>
+              <div className="result-modal-item">
+                <span>{labels.modal.amountLabel}</span>
+                <strong>{resultPopup.amount} €</strong>
               </div>
-              <div>
-                <span style={{ display: "block", fontSize: "0.75rem", color: "#6b7280", textTransform: "uppercase", fontWeight: 600, marginBottom: "4px" }}>Achat</span>
-                <span style={{ fontWeight: 600, color: "#111827" }}>
-                  {resultPopup.purchase.toISOString().split('T')[0]} · {resultPopup.purchase.toTimeString().slice(0, 5)}
-                </span>
+              <div className="result-modal-item">
+                <span>{labels.modal.purchaseLabel}</span>
+                <strong>
+                  {resultPopup.purchase.toISOString().split("T")[0]} ·{" "}
+                  {resultPopup.purchase.toTimeString().slice(0, 5)}
+                </strong>
               </div>
-              <div>
-                <span style={{ display: "block", fontSize: "0.75rem", color: "#6b7280", textTransform: "uppercase", fontWeight: 600, marginBottom: "4px" }}>Vérifié le</span>
-                <span style={{ fontWeight: 600, color: "#111827" }}>
-                  {resultPopup.verifiedAt.toLocaleDateString("fr-FR")} {resultPopup.verifiedAt.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
-                </span>
+              <div className="result-modal-item">
+                <span>{labels.modal.verifiedAtLabel}</span>
+                <strong>
+                  {resultPopup.verifiedAt.toLocaleDateString(
+                    getIntlLocale(locale),
+                  )}{" "}
+                  {resultPopup.verifiedAt.toLocaleTimeString(
+                    getIntlLocale(locale),
+                    {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    },
+                  )}
+                </strong>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setResultPopup(null)}
-              style={{
-                width: "100%",
-                padding: "5px",
-                background: "#ef4444",
-                color: "white",
-                border: "none",
-                borderRadius: "6px",
-                fontSize: "1rem",
-                fontWeight: 600,
-                cursor: "pointer",
-              }}
-            >
-              Fermer
-            </button>
+            <form method="dialog">
+              <button type="submit" className="button result-modal-close" autoFocus>
+                {labels.modal.close}
+              </button>
+            </form>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
 
       {children}
-      <section id="journal" className="journal-section section-anchor">
-        <div className="container journal-grid">
-          <div className="journal-main">
-            <div className="journal-heading">
-              <div>
-                <span className="eyebrow">VOTRE ACTIVITÉ</span>
-                <h2>
-                  Le journal de votre session
-                  <span className="heading-dot">.</span>
-                </h2>
-              </div>
-            </div>
-            <div className="journal-panel">
-              <div className="journal-scroll">
-                <table>
-                  <caption className="visually-hidden">
-                    Vérifications de la session
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th>RÉFÉRENCE</th>
-                      <th>COUPON / MONTANT</th>
-                      <th>STATUT</th>
-                      <th>HEURE</th>
-                    </tr>
-                  </thead>
-                  <tbody />
-                </table>
-              </div>
-              <div className="journal-empty">
-                <span className="empty-icon">
-                  <Icon name="layers" />
-                </span>
-                <h3>Aucune vérification à afficher.</h3>
-                <p>Aucune demande n’a été traitée pendant cette session.</p>
-              </div>
-              <div className="journal-bottom">
-                <span>Journal des vérifications</span>
-              </div>
-            </div>
-          </div>
-          <aside className="transparency-panel">
-            <span className="eyebrow">
-              <Icon name="shield" /> LES BONS REPÈRES
-            </span>
-            <h3>Bien comprendre votre coupon.</h3>
-            <div className="transparency-item">
-              <Icon name="lock" />
-              <div>
-                <h4>Un code personnel</h4>
-                <p>
-                  Le code de recharge permet l’utilisation du coupon. Gardez-le
-                  confidentiel.
-                </p>
-              </div>
-            </div>
-            <div className="transparency-item">
-              <Icon name="ticket" />
-              <div>
-                <h4>Un montant nominal</h4>
-                <p>
-                  La valeur inscrite sur le coupon ne constitue pas une
-                  confirmation du solde disponible.
-                </p>
-              </div>
-            </div>
-            <div className="transparency-item">
-              <Icon name="calendar" />
-              <div>
-                <h4>Une preuve d’achat</h4>
-                <p>
-                  Conservez le justificatif indiquant le montant, la date et
-                  l’heure de votre achat.
-                </p>
-              </div>
-            </div>
-            <a href="#informations" className="text-link">
-              Consulter les informations utiles <Icon name="arrow" />
-            </a>
-          </aside>
-        </div>
-      </section>
     </>
   );
 }
