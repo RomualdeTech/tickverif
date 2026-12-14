@@ -9,7 +9,7 @@ import {
   VerificationWorkspace,
 } from "./verification-workspace";
 
-/** Localized home page view shared between `/` and `/coupket/[lang]`. */
+/** Localized home page view shared between `/` and `/[lang]`. */
 export function HomeView({
   locale,
   dict,

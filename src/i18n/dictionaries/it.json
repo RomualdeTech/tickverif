@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Coupket — Verifica dei coupon",
+    "title": "Coupket :: Verifica dei coupon",
     "description": "Coupket, il tuo spazio dedicato ai coupon Transcash, PCS, Neosurf e PaysafeCard. Trova formati, importi e dati necessari per la verifica."
   },
   "nav": {
@@ -61,7 +61,9 @@
       "futureDate": "La data e l’ora di acquisto non possono essere nel futuro.",
       "invalidAmount": "Scegli un importo valido.",
       "paysafeRange": "L’importo deve essere compreso tra 10 € e 150 €.",
-      "amountNotListed": "Scegli uno degli importi proposti per questo coupon."
+      "amountNotListed": "Scegli uno degli importi proposti per questo coupon.",
+      "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
+      "submitFailed": "Impossibile inviare la verifica. Riprova."
     },
     "modal": {
       "validTitle": "Coupon valido",
@@ -133,7 +135,7 @@
     "navHeading": "NAVIGAZIONE",
     "navHome": "Home",
     "couponsHeading": "COUPON",
-    "legal": "Copyright © 2012 Coupket. Servizio di controllo formato e verifica dei coupon Transcash, PCS, Neosurf e PaysafeCard; la conferma definitiva del saldo resta a carico dell’emittente.",
+    "legal": "Copyright © 2012 Coupket. Servizio di controllo formato e verifica dei coupon Transcash, PCS, Neosurf e PaysafeCard.",
     "langAriaLabel": "Lingua"
   }
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Coupket — Verificación de cupones",
+    "title": "Coupket :: Verificación de cupones",
     "description": "Coupket, tu espacio dedicado a los cupones Transcash, PCS, Neosurf y PaysafeCard. Encuentra los formatos, importes y datos necesarios para su verificación."
   },
   "nav": {
@@ -61,7 +61,9 @@
       "futureDate": "La fecha y hora de compra no pueden ser futuras.",
       "invalidAmount": "Elige un importe válido.",
       "paysafeRange": "El importe debe estar entre 10 € y 150 €.",
-      "amountNotListed": "Elige uno de los importes propuestos para este cupón."
+      "amountNotListed": "Elige uno de los importes propuestos para este cupón.",
+      "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+      "submitFailed": "No se pudo enviar la verificación. Inténtalo de nuevo."
     },
     "modal": {
       "validTitle": "Cupón válido",
@@ -133,7 +135,7 @@
     "navHeading": "NAVEGACIÓN",
     "navHome": "Inicio",
     "couponsHeading": "CUPONES",
-    "legal": "Copyright © 2012 Coupket. Servicio de control y verificación de cupones Transcash, PCS, Neosurf y PaysafeCard; la confirmación definitiva del saldo corresponde al emisor.",
+    "legal": "Copyright © 2012 Coupket. Servicio de control y verificación de cupones Transcash, PCS, Neosurf y PaysafeCard.",
     "langAriaLabel": "Idioma"
   }
 }

@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { getIntlLocale, type Locale } from "@/i18n/locales";
-import { COUPONS, validateAmount, type CouponId } from "@/lib/coupons";
+import {
+  COUPONS,
+  evaluateCouponVerification,
+  validateAmount,
+  type CouponId,
+} from "@/lib/coupons";
 import { Icon } from "./icon";
 
 type InputErrors = Partial<
@@ -90,6 +95,7 @@ export function VerificationWorkspace({
   const [checked, setChecked] = useState(false);
   
   const [isSending, setIsSending] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [resultPopup, setResultPopup] = useState<VerificationResult | null>(null);
   const [showPin, setShowPin] = useState(false);
 
@@ -159,6 +165,7 @@ export function VerificationWorkspace({
     setAmount("");
     setAmountError(null);
     setErrors({});
+    setSubmitError(null);
     setChecked(false);
     setPinLength(0);
     setShowPin(false);
@@ -220,6 +227,7 @@ export function VerificationWorkspace({
     setAmount("");
     setAmountError(null);
     setErrors({});
+    setSubmitError(null);
     setPinLength(0);
     setChecked(false);
     setShowPin(false);
@@ -236,41 +244,64 @@ export function VerificationWorkspace({
       `${dateRef.current?.value}T${timeRef.current?.value}:00`,
     );
     const now = new Date();
-    const diffMs = now.getTime() - purchase.getTime();
-    const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
-    const valid = diffMs <= TWO_DAYS_MS;
 
-    const result: VerificationResult = {
-      valid,
-      reason: valid ? labels.modal.validReason : labels.modal.invalidReason,
-      verifiedAt: now,
-      purchase,
-      couponName: coupon.name,
-      amount,
-    };
-
+    setSubmitError(null);
     setIsSending(true);
 
     try {
-      await fetch("/api/verify", {
+      const response = await fetch("/api/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          couponName: coupon.name,
+          couponId: coupon.id,
           couponCode: codeRef.current?.value ?? "",
           amount,
           purchaseDate: dateRef.current?.value ?? "",
           purchaseTime: timeRef.current?.value ?? "",
-          result: valid ? "VALIDE" : "INVALIDE",
-          reason: result.reason,
+          timezoneOffsetMinutes: purchase.getTimezoneOffset(),
         }),
       });
+
+      if (!response.ok) {
+        setSubmitError(
+          response.status === 429
+            ? labels.errors.rateLimited
+            : labels.errors.submitFailed,
+        );
+        setChecked(false);
+        return;
+      }
+
+      const payload = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        result?: "VALIDE" | "INVALIDE";
+      } | null;
+
+      if (!payload?.ok) {
+        setSubmitError(labels.errors.submitFailed);
+        setChecked(false);
+        return;
+      }
+
+      const valid = payload.result
+        ? payload.result === "VALIDE"
+        : evaluateCouponVerification(purchase.getTime(), now.getTime()).valid;
+
+      setResultPopup({
+        valid,
+        reason: valid ? labels.modal.validReason : labels.modal.invalidReason,
+        verifiedAt: now,
+        purchase,
+        couponName: coupon.name,
+        amount,
+      });
+      resetForm();
     } catch (error) {
       console.error("Erreur lors de l'envoi", error);
+      setSubmitError(labels.errors.submitFailed);
+      setChecked(false);
     } finally {
       setIsSending(false);
-      setResultPopup(result);
-      resetForm();
     }
   }
 
@@ -292,6 +323,7 @@ export function VerificationWorkspace({
             onInput={() => {
               setChecked(false);
               setErrors({});
+              setSubmitError(null);
             }}
             onKeyDown={(event) => {
               if (
@@ -534,6 +566,9 @@ export function VerificationWorkspace({
             >
               {isSending ? labels.submitting : labels.submit}
             </button>
+            <p className="field-error submit-error" role="alert">
+              {submitError}
+            </p>
             <p className="form-reassurance">
               <Icon name="shield" />
               <span>

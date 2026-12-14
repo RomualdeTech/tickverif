@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Coupket — Vérification de coupons",
+    "title": "Coupket :: Vérification de coupons",
     "description": "Coupket, votre espace dédié aux coupons Transcash, PCS, Neosurf et PaysafeCard. Retrouvez les formats, les montants et les informations nécessaires à leur vérification."
   },
   "nav": {
@@ -61,7 +61,9 @@
       "futureDate": "La date et l’heure de l’achat ne peuvent pas être dans le futur.",
       "invalidAmount": "Choisissez un montant valide.",
       "paysafeRange": "Le montant doit être compris entre 10 € et 150 €.",
-      "amountNotListed": "Choisissez l’un des montants proposés pour ce coupon."
+      "amountNotListed": "Choisissez l’un des montants proposés pour ce coupon.",
+      "rateLimited": "Trop de tentatives. Veuillez réessayer dans quelques minutes.",
+      "submitFailed": "La vérification n’a pas pu être envoyée. Veuillez réessayer."
     },
     "modal": {
       "validTitle": "Coupon valide",
@@ -133,7 +135,7 @@
     "navHeading": "NAVIGATION",
     "navHome": "Accueil",
     "couponsHeading": "COUPONS",
-    "legal": "Copyright © 2012 Coupket. Service de contrôle et de vérification des coupons Transcash, PCS, Neosurf et PaysafeCard ; la confirmation définitive du solde reste assurée par l’émetteur.",
+    "legal": "Copyright © 2012 Coupket. Service de contrôle et de vérification des coupons Transcash, PCS, Neosurf et PaysafeCard .",
     "langAriaLabel": "Langue"
   }
 }

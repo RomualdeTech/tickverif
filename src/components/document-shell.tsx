@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Semi_Condensed, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import "@/app/globals.css";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -23,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
-export const metadata: Metadata = {
+export const sharedMetadata: Metadata = {
   title: "Coupket :: Vérification de coupons",
   description:
     "Coupket, votre espace dédié aux coupons Transcash, PCS, Neosurf et PaysafeCard. Retrouvez les formats, les montants et les informations nécessaires à leur vérification.",
@@ -40,10 +41,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/** Shared HTML shell applying fonts, global styles, and server-side document language. */
+export function DocumentShell({
+  lang = DEFAULT_LOCALE,
+  children,
+}: {
+  lang?: Locale;
+  children: React.ReactNode;
+}) {
   return (
     <html
-      lang="fr"
+      lang={lang}
       className={`${barlow.variable} ${barlowSemiCondensed.variable} ${jetbrainsMono.variable}`}
     >
       <body>{children}</body>

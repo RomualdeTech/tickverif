@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/i18n/locales";
 import { Icon } from "./icon";
@@ -22,82 +22,116 @@ function announceSectionTarget(id: SectionId) {
   );
 }
 
+let currentActiveSection: SectionId = "accueil";
+let lockUntil = 0;
+let rafId = 0;
+let initialSyncScheduled = false;
+const subscribers = new Set<() => void>();
+
+function setCurrentSection(next: SectionId) {
+  if (currentActiveSection === next) return;
+  currentActiveSection = next;
+  for (const listener of subscribers) listener();
+}
+
+function computeActiveSection(): SectionId {
+  if (window.scrollY < 140) return "accueil";
+  const atBottom =
+    window.innerHeight + window.scrollY >=
+    document.documentElement.scrollHeight - 40;
+  if (atBottom) return "informations";
+
+  for (let i = SECTION_IDS.length - 1; i >= 0; i -= 1) {
+    const id = SECTION_IDS[i];
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 165) {
+      return id;
+    }
+  }
+  return "accueil";
+}
+
+function resolveFromScroll() {
+  if (Date.now() < lockUntil) return;
+  setCurrentSection(computeActiveSection());
+}
+
+function onHashOrTarget(idCandidate: string | null) {
+  if (
+    idCandidate &&
+    (SECTION_IDS as readonly string[]).includes(idCandidate)
+  ) {
+    lockUntil = Date.now() + 650;
+    setCurrentSection(idCandidate as SectionId);
+  } else {
+    resolveFromScroll();
+  }
+}
+
+function handleScroll() {
+  if (rafId) return;
+  rafId = window.requestAnimationFrame(() => {
+    rafId = 0;
+    resolveFromScroll();
+  });
+}
+
+function handleHashChange() {
+  onHashOrTarget(window.location.hash.replace("#", ""));
+}
+
+function handleSectionEvent(event: Event) {
+  onHashOrTarget((event as CustomEvent<SectionId>).detail);
+}
+
+function subscribeActiveSection(listener: () => void) {
+  subscribers.add(listener);
+  if (subscribers.size === 1) {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("hashchange", handleHashChange);
+    window.addEventListener(SECTION_TARGET_EVENT, handleSectionEvent);
+    if (!initialSyncScheduled) {
+      initialSyncScheduled = true;
+      window.requestAnimationFrame(() => {
+        initialSyncScheduled = false;
+        const initialHash = window.location.hash.replace("#", "");
+        if ((SECTION_IDS as readonly string[]).includes(initialHash)) {
+          setCurrentSection(initialHash as SectionId);
+        } else {
+          resolveFromScroll();
+        }
+      });
+    }
+  }
+  return () => {
+    subscribers.delete(listener);
+    if (subscribers.size === 0) {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("hashchange", handleHashChange);
+      window.removeEventListener(SECTION_TARGET_EVENT, handleSectionEvent);
+    }
+  };
+}
+
+function getActiveSectionSnapshot(): SectionId {
+  return currentActiveSection;
+}
+
+function getServerSectionSnapshot(): SectionId {
+  return "accueil";
+}
+
 /** Tracks the currently visible or clicked page section across header and footer links. */
 export function useActiveSection(): SectionId {
-  const [active, setActive] = useState<SectionId>("accueil");
-
-  useEffect(() => {
-    let lockUntil = 0;
-
-    const resolveFromScroll = () => {
-      if (Date.now() < lockUntil) return;
-      if (window.scrollY < 140) {
-        setActive("accueil");
-        return;
-      }
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 40;
-      if (atBottom) {
-        setActive("informations");
-        return;
-      }
-      for (let i = SECTION_IDS.length - 1; i >= 0; i -= 1) {
-        const id = SECTION_IDS[i];
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 165) {
-          setActive(id);
-          return;
-        }
-      }
-      setActive("accueil");
-    };
-
-    const onHashOrTarget = (idCandidate: string | null) => {
-      if (
-        idCandidate &&
-        (SECTION_IDS as readonly string[]).includes(idCandidate)
-      ) {
-        lockUntil = Date.now() + 650;
-        setActive(idCandidate as SectionId);
-      } else {
-        resolveFromScroll();
-      }
-    };
-
-    let rafId = 0;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        resolveFromScroll();
-      });
-    };
-
-    const onHashChange = () =>
-      onHashOrTarget(window.location.hash.replace("#", ""));
-    const onSectionEvent = (event: Event) =>
-      onHashOrTarget((event as CustomEvent<SectionId>).detail);
-
-    const initialHash = window.location.hash.replace("#", "");
-    if ((SECTION_IDS as readonly string[]).includes(initialHash)) {
-      setActive(initialHash as SectionId);
-    } else {
-      resolveFromScroll();
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("hashchange", onHashChange);
-    window.addEventListener(SECTION_TARGET_EVENT, onSectionEvent);
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("hashchange", onHashChange);
-      window.removeEventListener(SECTION_TARGET_EVENT, onSectionEvent);
-    };
-  }, []);
-
-  return active;
+  return useSyncExternalStore(
+    subscribeActiveSection,
+    getActiveSectionSnapshot,
+    getServerSectionSnapshot,
+  );
 }
 
 const NAV_KEYS: {

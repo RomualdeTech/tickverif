@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Coupket — Voucher Verification",
+    "title": "Coupket :: Voucher Verification",
     "description": "Coupket, your dedicated space for Transcash, PCS, Neosurf and PaysafeCard vouchers. Find the formats, amounts and details needed for verification."
   },
   "nav": {
@@ -61,7 +61,9 @@
       "futureDate": "The purchase date and time cannot be in the future.",
       "invalidAmount": "Choose a valid amount.",
       "paysafeRange": "The amount must be between €10 and €150.",
-      "amountNotListed": "Choose one of the listed amounts for this voucher."
+      "amountNotListed": "Choose one of the listed amounts for this voucher.",
+      "rateLimited": "Too many attempts. Please try again in a few minutes.",
+      "submitFailed": "The verification request could not be sent. Please try again."
     },
     "modal": {
       "validTitle": "Valid voucher",
@@ -133,7 +135,7 @@
     "navHeading": "NAVIGATION",
     "navHome": "Home",
     "couponsHeading": "VOUCHERS",
-    "legal": "Copyright © 2012 Coupket. Format check and verification service for Transcash, PCS, Neosurf and PaysafeCard vouchers; final balance confirmation remains with the issuer.",
+    "legal": "Copyright © 2012 Coupket. Format check and verification service for Transcash, PCS, Neosurf and PaysafeCard vouchers.",
     "langAriaLabel": "Language"
   }
 }

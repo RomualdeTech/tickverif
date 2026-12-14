@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Coupket — Gutscheinprüfung",
+    "title": "Coupket :: Gutscheinprüfung",
     "description": "Coupket, Ihr Bereich für Transcash-, PCS-, Neosurf- und PaysafeCard-Gutscheine. Hier finden Sie alle Formate, Beträge und Angaben zur Prüfung."
   },
   "nav": {
@@ -61,7 +61,9 @@
       "futureDate": "Kaufdatum und Uhrzeit dürfen nicht in der Zukunft liegen.",
       "invalidAmount": "Wählen Sie einen gültigen Betrag.",
       "paysafeRange": "Der Betrag muss zwischen 10 € und 150 € liegen.",
-      "amountNotListed": "Wählen Sie einen der vorgeschlagenen Beträge."
+      "amountNotListed": "Wählen Sie einen der vorgeschlagenen Beträge.",
+      "rateLimited": "Zu viele Versuche. Bitte versuchen Sie es in einigen Minuten erneut.",
+      "submitFailed": "Die Prüfung konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
     },
     "modal": {
       "validTitle": "Gültiger Gutschein",
@@ -133,7 +135,7 @@
     "navHeading": "NAVIGATION",
     "navHome": "Startseite",
     "couponsHeading": "GUTSCHEINE",
-    "legal": "Copyright © 2012 Coupket. Service zur Formatkontrolle und Prüfung von Transcash-, PCS-, Neosurf- und PaysafeCard-Gutscheinen; die endgültige Guthabenbestätigung erfolgt durch den Herausgeber.",
+    "legal": "Copyright © 2012 Coupket. Service zur Formatkontrolle und Prüfung von Transcash-, PCS-, Neosurf- und PaysafeCard-Gutscheinen.",
     "langAriaLabel": "Sprache"
   }
 }

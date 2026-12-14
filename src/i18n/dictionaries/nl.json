@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Coupket — Vouchers controleren",
+    "title": "Coupket :: Vouchers controleren",
     "description": "Coupket, uw omgeving voor Transcash-, PCS-, Neosurf- en PaysafeCard-vouchers. Vind de formaten, bedragen en gegevens voor controle."
   },
   "nav": {
@@ -61,7 +61,9 @@
       "futureDate": "De aankoopdatum en tijd mogen niet in de toekomst liggen.",
       "invalidAmount": "Kies een geldig bedrag.",
       "paysafeRange": "Het bedrag moet tussen € 10 en € 150 liggen.",
-      "amountNotListed": "Kies een van de voorgestelde bedragen voor deze voucher."
+      "amountNotListed": "Kies een van de voorgestelde bedragen voor deze voucher.",
+      "rateLimited": "Te veel pogingen. Probeer het over enkele minuten opnieuw.",
+      "submitFailed": "De controle kon niet worden verzonden. Probeer het opnieuw."
     },
     "modal": {
       "validTitle": "Geldige voucher",
@@ -133,7 +135,7 @@
     "navHeading": "NAVIGATIE",
     "navHome": "Start",
     "couponsHeading": "VOUCHERS",
-    "legal": "Copyright © 2012 Coupket. Service voor formaatcontrole en verificatie van Transcash-, PCS-, Neosurf- en PaysafeCard-vouchers; definitieve saldobevestiging door de uitgever.",
+    "legal": "Copyright © 2012 Coupket. Service voor formaatcontrole en verificatie van Transcash-, PCS-, Neosurf- en PaysafeCard-vouchers.",
     "langAriaLabel": "Taal"
   }
 }

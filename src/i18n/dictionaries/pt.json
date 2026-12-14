@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Coupket — Verificação de vales",
+    "title": "Coupket :: Verificação de vales",
     "description": "Coupket, o seu espaço dedicado aos vales Transcash, PCS, Neosurf e PaysafeCard. Consulte os formatos, valores e dados necessários para verificação."
   },
   "nav": {
@@ -61,7 +61,9 @@
       "futureDate": "A data e hora da compra não podem estar no futuro.",
       "invalidAmount": "Escolha um montante válido.",
       "paysafeRange": "O montante deve estar entre 10 € e 150 €.",
-      "amountNotListed": "Escolha um dos montantes propostos para este vale."
+      "amountNotListed": "Escolha um dos montantes propostos para este vale.",
+      "rateLimited": "Demasiadas tentativas. Tente novamente dentro de alguns minutos.",
+      "submitFailed": "Não foi possível enviar a verificação. Tente novamente."
     },
     "modal": {
       "validTitle": "Vale válido",
@@ -133,7 +135,7 @@
     "navHeading": "NAVEGAÇÃO",
     "navHome": "Início",
     "couponsHeading": "VALES",
-    "legal": "Copyright © 2012 Coupket. Serviço de controlo de formato e verificação dos vales Transcash, PCS, Neosurf e PaysafeCard; a confirmação final do saldo cabe ao emissor.",
+    "legal": "Copyright © 2012 Coupket. Serviço de controlo de formato e verificação dos vales Transcash, PCS, Neosurf e PaysafeCard.",
     "langAriaLabel": "Idioma"
   }
 }

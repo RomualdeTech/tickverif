@@ -1442,6 +1442,11 @@ fieldset {
   display: none;
 }
 
+.submit-error {
+  text-align: center;
+  margin-top: 12px;
+}
+
 .code-note {
   display: flex;
   gap: 12px;

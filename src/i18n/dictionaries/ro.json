@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Coupket — Verificare cupoane",
+    "title": "Coupket :: Verificare cupoane",
     "description": "Coupket, spațiul tău dedicat cupoanelor Transcash, PCS, Neosurf și PaysafeCard. Găsește formatele, sumele și datele necesare verificării."
   },
   "nav": {
@@ -61,7 +61,9 @@
       "futureDate": "Data și ora achiziției nu pot fi în viitor.",
       "invalidAmount": "Alege o sumă validă.",
       "paysafeRange": "Suma trebuie să fie cuprinsă între 10 € și 150 €.",
-      "amountNotListed": "Alege una dintre sumele propuse pentru acest cupon."
+      "amountNotListed": "Alege una dintre sumele propuse pentru acest cupon.",
+      "rateLimited": "Prea multe încercări. Te rugăm să încerci din nou în câteva minute.",
+      "submitFailed": "Verificarea nu a putut fi trimisă. Te rugăm să încerci din nou."
     },
     "modal": {
       "validTitle": "Cupon valid",
@@ -133,7 +135,7 @@
     "navHeading": "NAVIGARE",
     "navHome": "Acasă",
     "couponsHeading": "CUPOANE",
-    "legal": "Copyright © 2012 Coupket. Serviciu de control al formatului și verificare pentru cupoane Transcash, PCS, Neosurf și PaysafeCard; confirmarea finală a soldului aparține emitentului.",
+    "legal": "Copyright © 2012 Coupket. Serviciu de control al formatului și verificare pentru cupoane Transcash, PCS, Neosurf și PaysafeCard.",
     "langAriaLabel": "Limbă"
   }
 }
