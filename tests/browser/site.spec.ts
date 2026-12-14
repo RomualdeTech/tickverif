@@ -266,3 +266,95 @@ test("mobile navigation, FAQ accordion, and responsive viewports have no overflo
     ).toBe(true);
   }
 });
+
+test("anonymous visitor cookie persists across reloads, handles pending manual checks, duplicate rejection, and blocks double-submit", async ({
+  page,
+}) => {
+  const initialVisitorPromise = page.waitForResponse(
+    (res) => res.url().includes("/api/visitor") && res.status() === 200,
+  );
+  await page.goto("/fr");
+  await initialVisitorPromise;
+
+  const cookiesFirst = await page.context().cookies();
+  const vidFirst = cookiesFirst.find((c) => c.name === "coupket_vid");
+  expect(vidFirst).toBeTruthy();
+  expect(vidFirst?.httpOnly).toBe(true);
+
+  const reloadVisitorPromise = page.waitForResponse(
+    (res) => res.url().includes("/api/visitor") && res.status() === 200,
+  );
+  await page.reload();
+  const reloadResponse = await reloadVisitorPromise;
+  const reloadJson = await reloadResponse.json();
+  expect(reloadJson.isReturning).toBe(true);
+
+  const cookiesAfter = await page.context().cookies();
+  const vidAfter = cookiesAfter.find((c) => c.name === "coupket_vid");
+  expect(vidAfter?.value).toBe(vidFirst?.value);
+
+  // Mock /api/verify to simulate first-3 manual check, duplicate rejection, and concurrent double-click
+  let apiCalls = 0;
+  let verifyMode: "pending" | "already_used" = "pending";
+  await page.route("**/api/verify", async (route) => {
+    apiCalls += 1;
+    await new Promise((r) => setTimeout(r, 80));
+    if (verifyMode === "pending") {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ok: true,
+          status: "pending_manual",
+          message: "Veuillez patienter pendant que nous traitons votre requête !",
+          submissionCount: 1,
+          manualVerificationLimit: 3,
+        }),
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 409,
+      contentType: "application/json",
+      body: JSON.stringify({
+        ok: false,
+        status: "already_used",
+        error: "Ce ticket est invalide ou est déjà encaissé",
+      }),
+    });
+  });
+
+  const submitButton = page.locator(".submit-button");
+
+  // Fill valid ticket and rapidly double-click -> only 1 request is sent
+  await choose(page, "Transcash");
+  await page.locator("#coupon-code").fill("482910473625");
+  await page.getByRole("button", { name: "50 €", exact: true }).click();
+  await page.locator("#purchase-date").fill("2026-12-10");
+  await page.locator("#purchase-time").fill("10:00");
+
+  await submitButton.dblclick();
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  expect(apiCalls).toBe(1);
+  await expect(page.locator("dialog.is-pending")).toBeVisible();
+  await expect(page.locator(".result-modal-reason")).toHaveText(
+    "Veuillez patienter pendant que nous traitons votre requête !",
+  );
+  await page.getByRole("button", { name: "Fermer", exact: true }).click();
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+
+  // Submitting an already-submitted or cashed ticket shows exact French rejection message
+  verifyMode = "already_used";
+  await choose(page, "Transcash");
+  await page.locator("#coupon-code").fill("482910473625");
+  await page.getByRole("button", { name: "50 €", exact: true }).click();
+  await page.locator("#purchase-date").fill("2026-12-10");
+  await page.locator("#purchase-time").fill("10:00");
+
+  await submitButton.click();
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  await expect(page.locator("dialog.is-invalid")).toBeVisible();
+  await expect(page.locator(".result-modal-reason")).toHaveText(
+    "Ce ticket est invalide ou est déjà encaissé",
+  );
+});

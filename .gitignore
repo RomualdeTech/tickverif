@@ -49,3 +49,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# visitor cookie signing secret & temp store files
+/data/.visitor-secret
+/data/*.tmp

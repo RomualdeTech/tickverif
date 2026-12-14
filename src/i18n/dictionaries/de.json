@@ -68,12 +68,16 @@
     "modal": {
       "validTitle": "Gültiger Gutschein",
       "invalidTitle": "Ungültiger Gutschein",
+      "pendingTitle": "Prüfung läuft",
       "validReason": "Bewahren Sie Ihren Gutschein sicher auf.",
       "invalidReason": "Ihr Gutschein wurde höchstwahrscheinlich bereits verwendet.",
+      "pendingReason": "Bitte warten Sie, während wir Ihre Anfrage bearbeiten!",
+      "alreadyUsedReason": "Dieser Gutschein ist ungültig oder wurde bereits eingelöst",
       "couponLabel": "Gutschein",
       "amountLabel": "Betrag",
       "purchaseLabel": "Kauf",
       "verifiedAtLabel": "Geprüft am",
+      "submittedAtLabel": "Eingereicht am",
       "close": "Schließen"
     }
   },

@@ -68,12 +68,16 @@
     "modal": {
       "validTitle": "Geldige voucher",
       "invalidTitle": "Ongeldige voucher",
+      "pendingTitle": "Controle in uitvoering",
       "validReason": "Bewaar uw voucher op een veilige plek.",
       "invalidReason": "Uw voucher is zeer waarschijnlijk al gebruikt.",
+      "pendingReason": "Een ogenblik geduld terwijl wij uw verzoek verwerken!",
+      "alreadyUsedReason": "Deze voucher is ongeldig of al verzilverd",
       "couponLabel": "Voucher",
       "amountLabel": "Bedrag",
       "purchaseLabel": "Aankoop",
       "verifiedAtLabel": "Gecontroleerd op",
+      "submittedAtLabel": "Ingediend op",
       "close": "Sluiten"
     }
   },

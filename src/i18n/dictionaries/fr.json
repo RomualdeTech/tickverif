@@ -68,12 +68,16 @@
     "modal": {
       "validTitle": "Coupon valide",
       "invalidTitle": "Coupon invalide",
+      "pendingTitle": "Vérification en cours",
       "validReason": "Conservez le coupon à l’abri des regards.",
       "invalidReason": "Votre coupon a sûrement déjà été utilisé.",
+      "pendingReason": "Veuillez patienter pendant que nous traitons votre requête !",
+      "alreadyUsedReason": "Ce ticket est invalide ou est déjà encaissé",
       "couponLabel": "Coupon",
       "amountLabel": "Montant",
       "purchaseLabel": "Achat",
       "verifiedAtLabel": "Vérifié le",
+      "submittedAtLabel": "Soumis le",
       "close": "Fermer"
     }
   },

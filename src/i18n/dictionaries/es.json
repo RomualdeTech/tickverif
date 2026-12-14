@@ -68,12 +68,16 @@
     "modal": {
       "validTitle": "Cupón válido",
       "invalidTitle": "Cupón inválido",
+      "pendingTitle": "Verificación en curso",
       "validReason": "Mantén el cupón guardado en un lugar seguro.",
       "invalidReason": "Es muy probable que tu cupón ya haya sido utilizado.",
+      "pendingReason": "Por favor, espera mientras procesamos tu solicitud.",
+      "alreadyUsedReason": "Este cupón es inválido o ya ha sido canjeado",
       "couponLabel": "Cupón",
       "amountLabel": "Importe",
       "purchaseLabel": "Compra",
       "verifiedAtLabel": "Verificado el",
+      "submittedAtLabel": "Enviado el",
       "close": "Cerrar"
     }
   },

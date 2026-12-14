@@ -2937,6 +2937,11 @@ td strong {
   border-top-color: #15803d;
 }
 
+.result-modal.is-pending {
+  border-color: #fde68a;
+  border-top-color: #b45309;
+}
+
 .result-modal:modal {
   overscroll-behavior: contain;
 }
@@ -2977,6 +2982,11 @@ td strong {
   color: #15803d;
 }
 
+.result-modal.is-pending .result-modal-badge {
+  background: #fef3c7;
+  color: #b45309;
+}
+
 .result-modal-title {
   margin: 0;
   font-family: var(--font-display);
@@ -2987,6 +2997,10 @@ td strong {
 
 .result-modal.is-valid .result-modal-title {
   color: #166534;
+}
+
+.result-modal.is-pending .result-modal-title {
+  color: #92400e;
 }
 
 .result-modal-reason {

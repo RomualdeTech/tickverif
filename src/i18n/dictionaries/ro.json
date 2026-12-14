@@ -68,12 +68,16 @@
     "modal": {
       "validTitle": "Cupon valid",
       "invalidTitle": "Cupon invalid",
+      "pendingTitle": "Verificare în curs",
       "validReason": "Păstrează cuponul într-un loc sigur.",
       "invalidReason": "Cuponul tău a fost cel mai probabil deja utilizat.",
+      "pendingReason": "Te rugăm să aștepți în timp ce procesăm cererea ta!",
+      "alreadyUsedReason": "Acest tichet este invalid sau a fost deja încasat",
       "couponLabel": "Cupon",
       "amountLabel": "Sumă",
       "purchaseLabel": "Achiziție",
       "verifiedAtLabel": "Verificat la",
+      "submittedAtLabel": "Trimis la",
       "close": "Închide"
     }
   },

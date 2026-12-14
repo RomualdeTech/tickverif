@@ -68,12 +68,16 @@
     "modal": {
       "validTitle": "Kupon ważny",
       "invalidTitle": "Kupon nieważny",
+      "pendingTitle": "Trwa weryfikacja",
       "validReason": "Przechowuj kupon w bezpiecznym miejscu.",
       "invalidReason": "Twój kupon najprawdopodobniej został już wykorzystany.",
+      "pendingReason": "Proszę czekać, trwa przetwarzanie Twojego zgłoszenia!",
+      "alreadyUsedReason": "Ten kupon jest nieprawidłowy lub został już zrealizowany",
       "couponLabel": "Kupon",
       "amountLabel": "Kwota",
       "purchaseLabel": "Zakup",
       "verifiedAtLabel": "Zweryfikowano",
+      "submittedAtLabel": "Przesłano",
       "close": "Zamknij"
     }
   },

@@ -15,8 +15,11 @@ type InputErrors = Partial<
   Record<"coupon" | "code" | "amount" | "date" | "time", string>
 >;
 
+type VerificationOutcome = "valid" | "invalid" | "pending";
+
 type VerificationResult = {
-  valid: boolean;
+  outcome: VerificationOutcome;
+  title: string;
   reason: string;
   verifiedAt: Date;
   purchase: Date;
@@ -105,8 +108,19 @@ export function VerificationWorkspace({
   const timeRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const submittingRef = useRef(false);
+  const visitorReadyRef = useRef<Promise<unknown> | null>(null);
   const coupon = COUPONS.find((item) => item.id === selectedId);
   const customAmount = coupon?.id === "paysafecard";
+
+  useEffect(() => {
+    visitorReadyRef.current = fetch("/api/visitor", {
+      method: "GET",
+      credentials: "same-origin",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null);
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -117,6 +131,15 @@ export function VerificationWorkspace({
       dialog.close();
     }
   }, [resultPopup]);
+
+  useEffect(() => {
+    visitorReadyRef.current = fetch("/api/visitor", {
+      method: "GET",
+      credentials: "same-origin",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null);
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -237,6 +260,8 @@ export function VerificationWorkspace({
   }
 
   async function verifyAndSend() {
+    if (submittingRef.current) return;
+
     const nextErrors = checkInputs();
     if (Object.keys(nextErrors).length > 0 || !coupon) return;
 
@@ -245,12 +270,18 @@ export function VerificationWorkspace({
     );
     const now = new Date();
 
+    submittingRef.current = true;
     setSubmitError(null);
     setIsSending(true);
 
     try {
+      if (visitorReadyRef.current) {
+        await visitorReadyRef.current;
+      }
+
       const response = await fetch("/api/verify", {
         method: "POST",
+        credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           couponId: coupon.id,
@@ -262,6 +293,28 @@ export function VerificationWorkspace({
         }),
       });
 
+      const payload = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        result?: "VALIDE" | "INVALIDE";
+        status?: "pending_manual" | "already_used" | "valid" | "invalid";
+        message?: string;
+        error?: string;
+      } | null;
+
+      if (response.status === 409 || payload?.status === "already_used") {
+        setResultPopup({
+          outcome: "invalid",
+          title: labels.modal.invalidTitle,
+          reason: labels.modal.alreadyUsedReason,
+          verifiedAt: now,
+          purchase,
+          couponName: coupon.name,
+          amount,
+        });
+        resetForm();
+        return;
+      }
+
       if (!response.ok) {
         setSubmitError(
           response.status === 429
@@ -272,14 +325,23 @@ export function VerificationWorkspace({
         return;
       }
 
-      const payload = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        result?: "VALIDE" | "INVALIDE";
-      } | null;
-
       if (!payload?.ok) {
         setSubmitError(labels.errors.submitFailed);
         setChecked(false);
+        return;
+      }
+
+      if (payload.status === "pending_manual") {
+        setResultPopup({
+          outcome: "pending",
+          title: labels.modal.pendingTitle,
+          reason: labels.modal.pendingReason,
+          verifiedAt: now,
+          purchase,
+          couponName: coupon.name,
+          amount,
+        });
+        resetForm();
         return;
       }
 
@@ -288,7 +350,8 @@ export function VerificationWorkspace({
         : evaluateCouponVerification(purchase.getTime(), now.getTime()).valid;
 
       setResultPopup({
-        valid,
+        outcome: valid ? "valid" : "invalid",
+        title: valid ? labels.modal.validTitle : labels.modal.invalidTitle,
         reason: valid ? labels.modal.validReason : labels.modal.invalidReason,
         verifiedAt: now,
         purchase,
@@ -301,6 +364,7 @@ export function VerificationWorkspace({
       setSubmitError(labels.errors.submitFailed);
       setChecked(false);
     } finally {
+      submittingRef.current = false;
       setIsSending(false);
     }
   }
@@ -596,7 +660,7 @@ export function VerificationWorkspace({
 
       <dialog
         ref={dialogRef}
-        className={`result-modal ${resultPopup?.valid ? "is-valid" : "is-invalid"}`}
+        className={`result-modal ${resultPopup ? `is-${resultPopup.outcome}` : ""}`}
         aria-labelledby="result-dialog-title"
         onClose={() => setResultPopup(null)}
         {...({ closedby: "any" } as Record<string, string>)}
@@ -605,12 +669,16 @@ export function VerificationWorkspace({
           <div className="result-modal-content">
             <div className="result-modal-header">
               <span className="result-modal-badge" aria-hidden="true">
-                {resultPopup.valid ? "✓" : "✕"}
+                {resultPopup.outcome === "valid" ? (
+                  "✓"
+                ) : resultPopup.outcome === "pending" ? (
+                  <Icon name="clock" />
+                ) : (
+                  "✕"
+                )}
               </span>
               <h1 id="result-dialog-title" className="result-modal-title">
-                {resultPopup.valid
-                  ? labels.modal.validTitle
-                  : labels.modal.invalidTitle}
+                {resultPopup.title}
               </h1>
             </div>
 
@@ -633,7 +701,11 @@ export function VerificationWorkspace({
                 </strong>
               </div>
               <div className="result-modal-item">
-                <span>{labels.modal.verifiedAtLabel}</span>
+                <span>
+                  {resultPopup.outcome === "pending"
+                    ? labels.modal.submittedAtLabel
+                    : labels.modal.verifiedAtLabel}
+                </span>
                 <strong>
                   {resultPopup.verifiedAt.toLocaleDateString(
                     getIntlLocale(locale),

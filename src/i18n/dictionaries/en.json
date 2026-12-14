@@ -68,12 +68,16 @@
     "modal": {
       "validTitle": "Valid voucher",
       "invalidTitle": "Invalid voucher",
+      "pendingTitle": "Verification in progress",
       "validReason": "Keep your voucher safely out of sight.",
       "invalidReason": "Your voucher has most likely already been used.",
+      "pendingReason": "Please wait while we process your request!",
+      "alreadyUsedReason": "This voucher is invalid or has already been cashed",
       "couponLabel": "Voucher",
       "amountLabel": "Amount",
       "purchaseLabel": "Purchased",
       "verifiedAtLabel": "Verified on",
+      "submittedAtLabel": "Submitted on",
       "close": "Close"
     }
   },

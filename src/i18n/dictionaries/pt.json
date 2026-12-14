@@ -68,12 +68,16 @@
     "modal": {
       "validTitle": "Vale válido",
       "invalidTitle": "Vale inválido",
+      "pendingTitle": "Verificação em curso",
       "validReason": "Mantenha o vale guardado em segurança.",
       "invalidReason": "O seu vale provavelmente já foi utilizado.",
+      "pendingReason": "Por favor, aguarde enquanto processamos o seu pedido!",
+      "alreadyUsedReason": "Este vale é inválido ou já foi resgatado",
       "couponLabel": "Vale",
       "amountLabel": "Montante",
       "purchaseLabel": "Compra",
       "verifiedAtLabel": "Verificado em",
+      "submittedAtLabel": "Submetido em",
       "close": "Fechar"
     }
   },
